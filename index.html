@@ -1,0 +1,2642 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VTU 1BCS305 | AI DSA Question Paper & Quiz Studio</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PDF.js for client-side real PDF text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- JSZip for DOCX/PPTX XML text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- jsPDF for clean PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#060914',
+              900: '#0B1120',
+              850: '#0F172A',
+              800: '#162036',
+              700: '#1E293B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060914;
+      color: #F1F5F9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(99, 102, 241, 0.16);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+    .glass-card:hover {
+      border-color: rgba(139, 92, 246, 0.38);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #818CF8 0%, #C084FC 50%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-btn {
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 60%, #3B82F6 100%);
+      transition: all 0.2s ease;
+    }
+    .gradient-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px -5px rgba(99, 102, 241, 0.5);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060914;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366F1;
+    }
+    /* Clean VTU Exam Print Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-paper, #printable-paper * {
+        visibility: visible;
+      }
+      #printable-paper {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 20px !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row selection:bg-indigo-500/30 selection:text-indigo-200">
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-40 glass-card border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl gradient-btn flex items-center justify-center text-white font-bold shadow-lg">
+        1B
+      </div>
+      <div>
+        <div class="text-sm font-bold text-white leading-tight">VTU 1BCS305</div>
+        <div class="text-[11px] text-indigo-300">DSA AI Exam Studio</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="openConfigModal()" class="p-2 rounded-lg bg-slate-800/80 text-indigo-300 hover:text-white border border-slate-700" title="AI & RAG Settings">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+      </button>
+      <button onclick="toggleMobileSidebar()" class="p-2 rounded-lg bg-slate-800/80 text-slate-200 border border-slate-700">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </header>
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-navy-900/95 backdrop-blur-xl border-r border-slate-800/80 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
+    <!-- Brand Header -->
+    <div class="p-5 border-b border-slate-800/80">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl gradient-btn flex items-center justify-center text-white font-extrabold text-base shadow-lg shadow-indigo-500/30">
+            DSA
+          </div>
+          <div>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              VTU 2025 SCHEME
+            </span>
+            <h1 class="text-sm font-bold text-white mt-0.5 tracking-tight">1BCS305 Exam Studio</h1>
+          </div>
+        </div>
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="mt-3 p-2.5 rounded-xl bg-navy-950/80 border border-slate-800/90 text-xs space-y-1">
+        <div class="flex justify-between text-slate-400">
+          <span>Semester:</span>
+          <span class="text-slate-200 font-medium">3rd Sem (CSE)</span>
+        </div>
+        <div class="flex justify-between text-slate-400">
+          <span>AI Engine:</span>
+          <span id="sidebar-ai-status" class="text-emerald-400 font-medium flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Local RAG Ready
+          </span>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation Links -->
+    <nav class="flex-1 overflow-y-auto p-3.5 space-y-1">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-indigo-600/20 text-indigo-300 border border-indigo-500/30">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>Home Dashboard</span>
+      </button>
+      <button onclick="switchTab('paper-gen')" data-tab="paper-gen" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
+        <i data-lucide="file-text" class="w-4 h-4"></i>
+        <span>AI Question Paper Gen</span>
+      </button>
+      <button onclick="switchTab('quiz-gen')" data-tab="quiz-gen" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
+        <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+        <span>AI Quiz Generator</span>
+      </button>
+      <button onclick="switchTab('pyq-analyzer')" data-tab="pyq-analyzer" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+        <span>VTU PYQ Analyzer</span>
+      </button>
+      <button onclick="switchTab('imp-questions')" data-tab="imp-questions" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span>Important Questions</span>
+      </button>
+      <button onclick="switchTab('answer-gen')" data-tab="answer-gen" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
+        <i data-lucide="pen-tool" class="w-4 h-4"></i>
+        <span>AI Answer Generator</span>
+      </button>
+      <button onclick="switchTab('resources')" data-tab="resources" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
+        <i data-lucide="library" class="w-4 h-4"></i>
+        <span>Study Materials & RAG</span>
+      </button>
+      <button onclick="switchTab('syllabus')" data-tab="syllabus" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
+        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+        <span>1BCS305 Syllabus</span>
+      </button>
+      <button onclick="switchTab('tracker')" data-tab="tracker" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
+        <i data-lucide="trending-up" class="w-4 h-4"></i>
+        <span>Progress & Setup Guide</span>
+      </button>
+    </nav>
+    <!-- Footer Config Button -->
+    <div class="p-4 border-t border-slate-800/80">
+      <button onclick="openConfigModal()" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-indigo-300 flex items-center justify-between transition-all">
+        <span class="flex items-center gap-2">
+          <i data-lucide="cpu" class="w-4 h-4 text-purple-400"></i>
+          Configure AI & RAG
+        </span>
+        <span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-[10px]">API / RAG</span>
+      </button>
+    </div>
+  </aside>
+  <!-- Main Workspace -->
+  <main class="flex-1 lg:ml-72 min-h-screen flex flex-col">
+    <!-- Top Desktop Utility Bar -->
+    <div class="hidden lg:flex items-center justify-between px-8 py-4 border-b border-slate-800/70 bg-navy-950/80 backdrop-blur-md sticky top-0 z-30">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-base font-bold text-white">DSA – Data Structures and Applications</h2>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/30">
+            Subject Code: 1BCS305
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30">
+            VTU 3rd Semester • CSE
+          </span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- Global Quick Search -->
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="global-search-input" type="text" placeholder="Search 1BCS305 notes, C code..." onkeydown="if(event.key==='Enter') triggerGlobalSearch()" class="w-64 pl-9 pr-3 py-1.5 rounded-xl bg-navy-900 border border-slate-700/80 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+        </div>
+        <button onclick="openConfigModal()" class="px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-medium flex items-center gap-1.5 transition-all">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span id="header-mode-label">RAG + AI Active</span>
+        </button>
+      </div>
+    </div>
+    <!-- Dynamic Toast Notification -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <!-- Content Sections Container -->
+    <div class="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex-1">
+      <!-- ========================================================= -->
+      <!-- 1. HOME DASHBOARD                                         -->
+      <!-- ========================================================= -->
+      <section id="tab-dashboard" class="tab-section space-y-6">
+        <!-- Hero Banner -->
+        <div class="relative overflow-hidden rounded-3xl glass-card p-6 sm:p-8 border border-indigo-500/25">
+          <div class="absolute -top-24 -right-24 w-80 h-80 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="inline-flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                  Visvesvaraya Technological University (VTU)
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  2025 Scheme • Verified Syllabus
+                </span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+                DSA – <span class="gradient-text">Data Structures and Applications</span>
+              </h1>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                VTU 3rd Semester (CSE & Allied) • Subject Code: <strong class="text-white font-mono">1BCS305</strong>. Upload your VTU syllabus PDF, lecture notes, or previous question papers—our RAG-grounded AI synthesizes exam-ready question papers, interactive quizzes, PYQ trend analytics, and structured VTU answers.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button onclick="switchTab('paper-gen')" class="gradient-btn px-5 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2 shadow-lg">
+                  <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+                  Generate VTU Question Paper
+                </button>
+                <button onclick="switchTab('resources')" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-800/90 hover:bg-slate-800 text-slate-200 border border-slate-700 flex items-center gap-2 transition-all">
+                  <i data-lucide="upload-cloud" class="w-4 h-4 text-indigo-400"></i>
+                  Upload PDF / Notes to RAG
+                </button>
+              </div>
+            </div>
+            <!-- Live RAG & Progress Summary Box -->
+            <div class="grid grid-cols-2 gap-3 sm:w-80 shrink-0">
+              <div class="p-4 rounded-2xl bg-navy-950/90 border border-slate-800">
+                <div class="text-xs text-slate-400">Indexed RAG Docs</div>
+                <div id="stat-rag-docs" class="text-2xl font-extrabold text-indigo-400 mt-1">10</div>
+                <div id="stat-rag-chunks" class="text-[11px] text-slate-500 mt-0.5">42 knowledge chunks</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy-950/90 border border-slate-800">
+                <div class="text-xs text-slate-400">Quizzes Taken</div>
+                <div id="stat-quizzes-taken" class="text-2xl font-extrabold text-purple-400 mt-1">0</div>
+                <div id="stat-avg-score" class="text-[11px] text-slate-500 mt-0.5">Avg Accuracy: --%</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy-950/90 border border-slate-800">
+                <div class="text-xs text-slate-400">Papers Generated</div>
+                <div id="stat-papers-gen" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">100M VTU Pattern</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy-950/90 border border-slate-800">
+                <div class="text-xs text-slate-400">Syllabus Coverage</div>
+                <div class="text-2xl font-extrabold text-emerald-400 mt-1">5 / 5</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Modules 1–5 Ready</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 8 Core Sections Grid -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="grid" class="w-5 h-5 text-indigo-400"></i>
+              1BCS305 Examination & Learning Modules
+            </h2>
+            <span class="text-xs text-slate-400">Click any module to launch</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 1 -->
+            <div onclick="switchTab('paper-gen')" class="glass-card rounded-2xl p-5 cursor-pointer transition-all hover:-translate-y-1 group">
+              <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-white mt-4">1. AI Question Paper Generator</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Generate module-wise or full 100-mark VTU SEE papers with Bloom's levels, CO mapping, answer keys & PDF export.</p>
+            </div>
+            <!-- Card 2 -->
+            <div onclick="switchTab('quiz-gen')" class="glass-card rounded-2xl p-5 cursor-pointer transition-all hover:-translate-y-1 group">
+              <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
+                <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-white mt-4">2. AI Quiz Generator</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Practice 5 to 30 MCQs & True/False questions synthesized directly from 1BCS305 notes & uploaded PDFs.</p>
+            </div>
+            <!-- Card 3 -->
+            <div onclick="switchTab('pyq-analyzer')" class="glass-card rounded-2xl p-5 cursor-pointer transition-all hover:-translate-y-1 group">
+              <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-white mt-4">3. VTU PYQ Analyzer</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Upload past VTU question papers to extract questions, map modules, visualize marks distribution & spot real repeats.</p>
+            </div>
+            <!-- Card 4 -->
+            <div onclick="switchTab('resources')" class="glass-card rounded-2xl p-5 cursor-pointer transition-all hover:-translate-y-1 group">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                <i data-lucide="folder-open" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-white mt-4">4. Module-wise Study Materials</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Access verified notes, C implementations, diagrams & upload your own PDF/DOCX/PPT files into the RAG engine.</p>
+            </div>
+            <!-- Card 5 -->
+            <div onclick="switchTab('imp-questions')" class="glass-card rounded-2xl p-5 cursor-pointer transition-all hover:-translate-y-1 group">
+              <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-white mt-4">5. Important Questions</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Verified 2M, 5M, 8M, 10M, C programming, algorithm & diagram questions across all 5 modules.</p>
+            </div>
+            <!-- Card 6 -->
+            <div onclick="switchTab('answer-gen')" class="glass-card rounded-2xl p-5 cursor-pointer transition-all hover:-translate-y-1 group">
+              <div class="w-11 h-11 rounded-xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400 group-hover:scale-110 transition-transform">
+                <i data-lucide="pen-tool" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-white mt-4">6. Question Bank & AI Answers</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Generate VTU exam-formatted answers for 2, 5, 8, or 10 marks complete with algorithms, C code & diagrams.</p>
+            </div>
+            <!-- Card 7 -->
+            <div onclick="switchTab('syllabus')" class="glass-card rounded-2xl p-5 cursor-pointer transition-all hover:-translate-y-1 group">
+              <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                <i data-lucide="book-open-check" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-white mt-4">7. Syllabus & Reference Guide</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Complete VTU 2025 Scheme 1BCS305 syllabus with Horowitz & Sahni textbook chapter mappings and COs.</p>
+            </div>
+            <!-- Card 8 -->
+            <div onclick="switchTab('tracker')" class="glass-card rounded-2xl p-5 cursor-pointer transition-all hover:-translate-y-1 group">
+              <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-white mt-4">8. Performance & Setup Guide</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">View quiz analytics, module readiness, and step-by-step instructions to configure RAG & Gemini API.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Quick Module Overview Strip -->
+        <div class="glass-card rounded-2xl p-5">
+          <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-purple-400"></i>
+            VTU 1BCS305 Official 5-Module Blueprint
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-navy-950/90 border border-slate-800">
+              <span class="text-indigo-400 font-bold">Module 1</span>
+              <p class="text-slate-300 font-medium mt-1">Introduction, Pointers, Arrays, Structures, Polynomials & Sparse Matrices</p>
+              <span class="text-[11px] text-slate-500 block mt-1">Ch 1.2, 2.1–2.5</span>
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/90 border border-slate-800">
+              <span class="text-purple-400 font-bold">Module 2</span>
+              <p class="text-slate-300 font-medium mt-1">Stacks, Infix to Postfix, Postfix Evaluation & Linear Queues</p>
+              <span class="text-[11px] text-slate-500 block mt-1">Ch 3.1–3.3, 3.6</span>
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/90 border border-slate-800">
+              <span class="text-sky-400 font-bold">Module 3</span>
+              <p class="text-slate-300 font-medium mt-1">Circular Queues, Singly & Doubly Linked Lists, Linked Sparse Matrix</p>
+              <span class="text-[11px] text-slate-500 block mt-1">Ch 3.4, 3.7, 4.1–4.8</span>
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/90 border border-slate-800">
+              <span class="text-emerald-400 font-bold">Module 4</span>
+              <p class="text-slate-300 font-medium mt-1">Binary Trees, Traversals, Threaded Binary Trees & Binary Search Trees</p>
+              <span class="text-[11px] text-slate-500 block mt-1">Ch 5.1–5.7, 5.11.1</span>
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/90 border border-slate-800">
+              <span class="text-amber-400 font-bold">Module 5</span>
+              <p class="text-slate-300 font-medium mt-1">Graphs (BFS/DFS), Static & Dynamic Hashing, Priority Queues & Leftist Trees</p>
+              <span class="text-[11px] text-slate-500 block mt-1">Ch 6.1–6.2, 8.1–8.3, 9.1–9.2</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ========================================================= -->
+      <!-- 2. AI QUESTION PAPER GENERATOR                            -->
+      <!-- ========================================================= -->
+      <section id="tab-paper-gen" class="tab-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">AI Question Paper Generator</h2>
+            <p class="text-xs sm:text-sm text-slate-400">RAG-grounded VTU 1BCS305 question paper synthesis with internal OR choice, CO mapping & PDF export.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Configuration Form -->
+          <div class="lg:col-span-4 glass-card rounded-2xl p-5 space-y-4 h-fit">
+            <h3 class="text-sm font-bold text-white border-b border-slate-800 pb-3 flex items-center gap-2">
+              <i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i>
+              Examination Parameters
+            </h3>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-2.5 rounded-xl bg-navy-950 border border-slate-800">
+                <span class="text-slate-500 block">Subject Code</span>
+                <span class="font-mono font-bold text-indigo-300">1BCS305</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-navy-950 border border-slate-800">
+                <span class="text-slate-500 block">Semester / Scheme</span>
+                <span class="font-semibold text-slate-200">3rd Sem (2025)</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Select Module Scope</label>
+              <select id="qp-module" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                <option value="ALL">All Modules (Modules 1 to 5 - Full VTU SEE)</option>
+                <option value="1">Module 1: Intro, Pointers, Arrays, Polynomials & Sparse Matrices</option>
+                <option value="2">Module 2: Stacks, Infix/Postfix & Queues</option>
+                <option value="3">Module 3: Circular Queues, Singly & Doubly Linked Lists</option>
+                <option value="4">Module 4: Binary Trees, Traversals, Threaded Trees & BST</option>
+                <option value="5">Module 5: Graphs (BFS/DFS), Hashing & Leftist Trees</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Difficulty Level</label>
+                <select id="qp-difficulty" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                  <option value="Mixed">Mixed (VTU Standard)</option>
+                  <option value="Easy">Easy (L1–L2)</option>
+                  <option value="Medium">Medium (L2–L3)</option>
+                  <option value="Hard">Hard (L3–L4 Analytical)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Total Marks</label>
+                <select id="qp-marks" onchange="syncPaperMarksPreset()" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                  <option value="100">100 Marks (VTU SEE)</option>
+                  <option value="50">50 Marks (CIE / Half)</option>
+                  <option value="30">30 Marks (Internal Test)</option>
+                  <option value="20">20 Marks (Single Module)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Paper Format</label>
+                <select id="qp-format" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                  <option value="VTU">VTU Official SEE Pattern</option>
+                  <option value="Custom">Custom Direct List</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Number of Questions</label>
+                <input id="qp-num-q" type="number" min="2" max="20" value="10" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none" />
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-[11px] text-indigo-200 flex items-start gap-2">
+              <i data-lucide="database" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
+              <span>Prioritizes your uploaded PDFs/notes first, followed by official VTU 1BCS305 syllabus & textbook bank.</span>
+            </div>
+            <button id="btn-generate-paper" onclick="generateQuestionPaper()" class="w-full gradient-btn py-3 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2 shadow-lg">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              Generate Question Paper
+            </button>
+          </div>
+          <!-- Output Preview Area -->
+          <div class="lg:col-span-8 space-y-4">
+            <!-- Action Toolbar -->
+            <div id="qp-toolbar" class="hidden glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 no-print">
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="downloadPaperPDF()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print Paper
+                </button>
+                <button onclick="generateQuestionPaper()" class="px-3.5 py-2 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Regenerate
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="togglePaperAnswerKey()" id="btn-toggle-key" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <i data-lucide="key" class="w-3.5 h-3.5"></i> Answer Key
+                </button>
+                <button onclick="togglePaperDetailedSolutions()" id="btn-toggle-sol" class="px-3.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Detailed Solutions
+                </button>
+              </div>
+            </div>
+            <!-- Printable Paper Sheet -->
+            <div id="printable-paper" class="glass-card rounded-2xl p-6 sm:p-8 min-h-[480px]">
+              <div id="qp-empty-state" class="h-full flex flex-col items-center justify-center text-center py-16 space-y-3">
+                <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                  <i data-lucide="file-check-2" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-base font-bold text-white">Ready to Synthesize VTU 1BCS305 Paper</h3>
+                <p class="text-xs text-slate-400 max-w-md">
+                  Select your module, difficulty, and marks on the left, then click <strong class="text-indigo-300">Generate Question Paper</strong> to assemble an authentic VTU examination paper.
+                </p>
+              </div>
+              <div id="qp-rendered-content" class="hidden space-y-6"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ========================================================= -->
+      <!-- 3. AI QUIZ GENERATOR                                      -->
+      <!-- ========================================================= -->
+      <section id="tab-quiz-gen" class="tab-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">AI Quiz Generator</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Interactive 1BCS305 concept mastery quizzes grounded in syllabus notes & uploaded PDFs.</p>
+          </div>
+        </div>
+        <!-- Quiz Config Card -->
+        <div id="quiz-setup-card" class="glass-card rounded-2xl p-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="lg:col-span-2">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Select Module</label>
+              <select id="quiz-module" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                <option value="ALL">All Modules (1BCS305 Comprehensive)</option>
+                <option value="1">Module 1: Pointers, Arrays, Polynomials & Sparse Matrices</option>
+                <option value="2">Module 2: Stacks, Infix/Postfix & Linear Queues</option>
+                <option value="3">Module 3: Circular Queues & Linked Lists</option>
+                <option value="4">Module 4: Trees, Traversals & Binary Search Trees</option>
+                <option value="5">Module 5: Graphs, Hashing & Priority Queues</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Difficulty</label>
+              <select id="quiz-difficulty" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                <option value="Mixed">Mixed</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Number of Questions</label>
+              <select id="quiz-count" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                <option value="5">5 Questions</option>
+                <option value="10" selected>10 Questions</option>
+                <option value="15">15 Questions</option>
+                <option value="20">20 Questions</option>
+                <option value="30">30 Questions</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Question Type</label>
+              <select id="quiz-type" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                <option value="MCQ">MCQ (4 Options)</option>
+                <option value="TF">True / False</option>
+                <option value="Mixed">Mixed (MCQ + T/F)</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+            <div class="text-xs text-slate-400 flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+              <span>Includes automatic scoring, source citations & detailed explanations.</span>
+            </div>
+            <button onclick="startQuiz()" class="gradient-btn px-6 py-2.5 rounded-xl text-sm font-bold text-white flex items-center gap-2 shadow-lg">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              Start DSA Quiz
+            </button>
+          </div>
+        </div>
+        <!-- Active Quiz Arena -->
+        <div id="quiz-arena" class="hidden space-y-5"></div>
+        <!-- Quiz History -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="history" class="w-4 h-4 text-purple-400"></i>
+              Recent Quiz Attempts History
+            </h3>
+            <button onclick="clearQuizHistory()" class="text-xs text-slate-400 hover:text-rose-400 transition-colors">Clear History</button>
+          </div>
+          <div id="quiz-history-list" class="space-y-2 text-xs text-slate-400">
+            No quiz attempts yet. Start a quiz above to track your 1BCS305 progress!
+          </div>
+        </div>
+      </section>
+      <!-- ========================================================= -->
+      <!-- 4. VTU PREVIOUS YEAR QUESTION PAPER (PYQ) ANALYZER        -->
+      <!-- ========================================================= -->
+      <section id="tab-pyq-analyzer" class="tab-section hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-white">VTU Previous Year Question Paper Analyzer</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Upload one or more VTU 1BCS305 question paper PDFs/text files to extract questions, categorize modules, inspect marks distribution & identify repeated patterns.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Upload & Paper Manager -->
+          <div class="lg:col-span-5 glass-card rounded-2xl p-5 space-y-4 h-fit">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="file-up" class="w-4 h-4 text-sky-400"></i>
+              Upload VTU PYQ Papers (PDF / TXT)
+            </h3>
+            <label class="block border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-2xl p-6 text-center cursor-pointer transition-all bg-navy-950/60">
+              <input type="file" id="pyq-file-input" multiple accept=".pdf,.txt,.md,.docx" onchange="handlePYQUpload(event)" class="hidden" />
+              <i data-lucide="upload-cloud" class="w-9 h-9 text-indigo-400 mx-auto mb-2"></i>
+              <p class="text-xs font-semibold text-white">Click to upload VTU 1BCS305 Question Papers</p>
+              <p class="text-[11px] text-slate-400 mt-1">Supports multiple PDF/TXT papers for cross-paper repetition detection</p>
+            </label>
+            <div class="flex items-center justify-between pt-2">
+              <span class="text-xs font-semibold text-slate-300">Uploaded PYQ Papers (<span id="pyq-paper-count">0</span>)</span>
+              <button onclick="loadSampleVTUPYQDemo()" class="text-[11px] text-indigo-400 hover:text-indigo-300 underline">
+                + Load Sample VTU Model Paper PDF Text
+              </button>
+            </div>
+            <div id="pyq-uploaded-list" class="space-y-2 max-h-60 overflow-y-auto">
+              <div class="text-xs text-slate-500 italic p-3 rounded-xl bg-navy-950/60 border border-slate-800/80">
+                No PYQ papers uploaded yet. Upload a VTU paper above to run module & repetition analysis.
+              </div>
+            </div>
+          </div>
+          <!-- PYQ Analytics Output -->
+          <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-6">
+            <div id="pyq-analysis-results">
+              <div class="text-center py-14 space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 mx-auto">
+                  <i data-lucide="pie-chart" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-base font-bold text-white">Awaiting Question Paper Upload</h3>
+                <p class="text-xs text-slate-400 max-w-md mx-auto">
+                  Upload VTU 1BCS305 question papers on the left. We strictly analyze only the uploaded papers—never claiming a question is repeated unless supported by ≥2 uploaded papers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ========================================================= -->
+      <!-- 5. MODULE-WISE IMPORTANT QUESTIONS                        -->
+      <!-- ========================================================= -->
+      <section id="tab-imp-questions" class="tab-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">Module-wise Important Questions (1BCS305)</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Verified VTU 2025 Scheme syllabus questions categorized by marks, C programming, algorithms & diagrams.</p>
+          </div>
+          <button onclick="generatePaperFromCurrentImpModule()" class="gradient-btn px-4 py-2.5 rounded-xl text-xs font-bold text-white flex items-center gap-2 shrink-0">
+            <i data-lucide="file-plus" class="w-4 h-4"></i>
+            Generate Paper from Selected Module
+          </button>
+        </div>
+        <!-- Module Selector Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="selectImpModule(1)" data-imp-mod="1" class="imp-mod-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-md">Module 1</button>
+          <button onclick="selectImpModule(2)" data-imp-mod="2" class="imp-mod-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white">Module 2</button>
+          <button onclick="selectImpModule(3)" data-imp-mod="3" class="imp-mod-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white">Module 3</button>
+          <button onclick="selectImpModule(4)" data-imp-mod="4" class="imp-mod-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white">Module 4</button>
+          <button onclick="selectImpModule(5)" data-imp-mod="5" class="imp-mod-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white">Module 5</button>
+        </div>
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-400 mr-1">Filter:</span>
+          <button onclick="filterImpCategory('ALL')" data-imp-cat="ALL" class="imp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-purple-500/25 text-purple-200 border border-purple-500/40">All Questions</button>
+          <button onclick="filterImpCategory('2M')" data-imp-cat="2M" class="imp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800/70 text-slate-400 hover:text-white">2 Marks</button>
+          <button onclick="filterImpCategory('5M')" data-imp-cat="5M" class="imp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800/70 text-slate-400 hover:text-white">5 Marks</button>
+          <button onclick="filterImpCategory('8M')" data-imp-cat="8M" class="imp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800/70 text-slate-400 hover:text-white">8 Marks</button>
+          <button onclick="filterImpCategory('10M')" data-imp-cat="10M" class="imp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800/70 text-slate-400 hover:text-white">10 Marks</button>
+          <button onclick="filterImpCategory('C-Program')" data-imp-cat="C-Program" class="imp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800/70 text-slate-400 hover:text-white">C Programming</button>
+          <button onclick="filterImpCategory('Algorithm')" data-imp-cat="Algorithm" class="imp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800/70 text-slate-400 hover:text-white">Algorithm-based</button>
+          <button onclick="filterImpCategory('Diagram')" data-imp-cat="Diagram" class="imp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800/70 text-slate-400 hover:text-white">Diagram-based</button>
+        </div>
+        <!-- Module Header + Questions List -->
+        <div id="imp-questions-container" class="space-y-4"></div>
+      </section>
+      <!-- ========================================================= -->
+      <!-- 6. AI ANSWER GENERATOR                                    -->
+      <!-- ========================================================= -->
+      <section id="tab-answer-gen" class="tab-section hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-white">AI VTU Answer Generator</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Generate VTU exam-ready answers tailored to 2, 5, 8, or 10 marks with keywords, C code, algorithms & ASCII/SVG diagrams.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 glass-card rounded-2xl p-5 space-y-4 h-fit">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Quick-Select from 1BCS305 Question Bank</label>
+              <select id="ans-preset-select" onchange="applyPresetQuestion()" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none">
+                <option value="">-- Choose a 1BCS305 Question or Type Below --</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Question Text</label>
+              <textarea id="ans-question-input" rows="4" placeholder="e.g., Write a C function for Fast Transpose of a Sparse Matrix and analyze its time complexity." class="w-full rounded-xl bg-navy-950 border border-slate-700 p-3 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Target VTU Marks</label>
+                <select id="ans-marks-select" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                  <option value="2">2 Marks (Concise Definition)</option>
+                  <option value="5">5 Marks (Structured + Example)</option>
+                  <option value="8" selected>8 Marks (Full VTU Answer + Code)</option>
+                  <option value="10">10 Marks (Comprehensive + Diagram + Analysis)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Module Context</label>
+                <select id="ans-module-select" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                  <option value="AUTO">Auto-Detect via RAG</option>
+                  <option value="1">Module 1</option>
+                  <option value="2">Module 2</option>
+                  <option value="3">Module 3</option>
+                  <option value="4">Module 4</option>
+                  <option value="5">Module 5</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="generateVTUAnswer()" class="w-full gradient-btn py-3 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2 shadow-lg">
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+              Generate VTU Exam Answer
+            </button>
+          </div>
+          <div class="lg:col-span-7 glass-card rounded-2xl p-6 min-h-[420px]">
+            <div id="ans-output-container">
+              <div class="text-center py-16 space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400 mx-auto">
+                  <i data-lucide="file-signature" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-base font-bold text-white">Structured VTU Answer Engine</h3>
+                <p class="text-xs text-slate-400 max-w-md mx-auto">
+                  Select a question or enter any 1BCS305 topic to generate an answer formatted with VTU keywords, C programs, diagrams, complexity analysis & RAG source attribution.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ========================================================= -->
+      <!-- 7. STUDY MATERIALS & RAG KNOWLEDGE BASE                   -->
+      <!-- ========================================================= -->
+      <section id="tab-resources" class="tab-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">1BCS305 Study Materials & RAG Knowledge Base</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Upload PDF, DOCX, PPTX, TXT, or MD notes. Files are extracted, chunked, indexed & prioritized during AI generation.</p>
+          </div>
+        </div>
+        <!-- Upload Dropzone -->
+        <div class="glass-card rounded-2xl p-5 border border-indigo-500/30">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
+                <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-white">Upload Your VTU Notes, Syllabus PDF or Textbooks</h3>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  Real client-side parsing via PDF.js & JSZip. Uploaded files become <strong class="text-emerald-400">Priority Source #1/#2</strong> for Question Papers, Quizzes & Answers.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0 w-full md:w-auto">
+              <label class="w-full md:w-auto cursor-pointer gradient-btn px-5 py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-2 shadow-lg">
+                <i data-lucide="file-plus" class="w-4 h-4"></i>
+                Upload PDF / DOCX / PPTX / TXT
+                <input type="file" id="rag-file-upload" multiple accept=".pdf,.txt,.md,.docx,.pptx" onchange="handleResourceUpload(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <div id="upload-progress-bar" class="hidden mt-4 p-3 rounded-xl bg-navy-950 border border-indigo-500/30 text-xs text-indigo-300 flex items-center gap-2">
+            <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+            <span id="upload-progress-text">Extracting text and indexing chunks into RAG store...</span>
+          </div>
+        </div>
+        <!-- Search & Filter Bar -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="res-search-input" type="text" oninput="renderResourcesList()" placeholder="Search notes, C programs, algorithms, sparse matrix, AVL, BFS..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-navy-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <select id="res-module-filter" onchange="renderResourcesList()" class="rounded-xl bg-navy-900 border border-slate-700 px-3.5 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+            <option value="ALL">All Modules</option>
+            <option value="1">Module 1</option>
+            <option value="2">Module 2</option>
+            <option value="3">Module 3</option>
+            <option value="4">Module 4</option>
+            <option value="5">Module 5</option>
+          </select>
+          <select id="res-type-filter" onchange="renderResourcesList()" class="rounded-xl bg-navy-900 border border-slate-700 px-3.5 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none">
+            <option value="ALL">All Resource Types</option>
+            <option value="Uploaded">User Uploaded (Priority)</option>
+            <option value="Syllabus">Official Syllabus</option>
+            <option value="Lecture Notes">Lecture Notes</option>
+            <option value="C Program">C Programs</option>
+            <option value="Diagram & Complexity">Diagrams & Complexity</option>
+          </select>
+        </div>
+        <!-- Resource Cards Grid -->
+        <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+      <!-- ========================================================= -->
+      <!-- 8. OFFICIAL VTU 1BCS305 SYLLABUS                          -->
+      <!-- ========================================================= -->
+      <section id="tab-syllabus" class="tab-section hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                VTU 2025 Scheme • 3rd Semester CSE
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">DATA STRUCTURES AND APPLICATIONS (1BCS305)</h2>
+              <p class="text-xs text-slate-400 mt-1">
+                Primary Textbook: Ellis Horowitz, Sartaj Sahni, Susan Anderson-Freed — <em>Fundamentals of Data Structures in C</em>, 2nd Edition, Universities Press.
+              </p>
+            </div>
+            <button onclick="downloadOfficialSyllabusTXT()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700 flex items-center gap-2 shrink-0">
+              <i data-lucide="download" class="w-4 h-4 text-indigo-400"></i>
+              Download Syllabus
+            </button>
+          </div>
+          <div id="syllabus-modules-container" class="mt-6 space-y-4"></div>
+        </div>
+      </section>
+      <!-- ========================================================= -->
+      <!-- 9. PERFORMANCE TRACKER & SETUP GUIDE                      -->
+      <!-- ========================================================= -->
+      <section id="tab-tracker" class="tab-section hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-white">Performance Tracker & AI System Setup Guide</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Monitor your module-wise mastery and configure RAG resources or Gemini API integration.</p>
+        </div>
+        <!-- Module Accuracy Bars -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i>
+            Module-wise Quiz Accuracy & Readiness
+          </h3>
+          <div id="module-progress-bars" class="space-y-3"></div>
+        </div>
+        <!-- Complete Instructions for Adding Resources & Configuring AI -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="book-marked" class="w-5 h-5 text-indigo-400"></i>
+            Instructions: Adding Study Resources & Configuring the AI System
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300 leading-relaxed">
+            <div class="p-4 rounded-xl bg-navy-950/90 border border-slate-800 space-y-2">
+              <div class="font-bold text-indigo-300 text-sm">Step 1: Uploading VTU PDFs & Notes (RAG)</div>
+              <p>Navigate to <strong>Study Materials & RAG</strong> and upload your official VTU 1BCS305 syllabus PDF, college lecture notes (PDF/DOCX/PPTX), or question banks.</p>
+              <p>The client-side RAG indexer extracts text automatically, splits it into semantic chunks, detects module keywords (Modules 1–5), and stores them in your browser's persistent knowledge base with Priority #1 weighting.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-950/90 border border-slate-800 space-y-2">
+              <div class="font-bold text-purple-300 text-sm">Step 2: Dual-Mode AI Engine Configuration</div>
+              <p><strong>Built-in RAG + Synthesis Mode (Default):</strong> Works immediately with zero setup or API keys. Uses TF-IDF keyword retrieval over your uploaded files + verified 1BCS305 bank to generate papers, quizzes, and VTU answers.</p>
+              <p><strong>Live Gemini API Mode (Optional):</strong> Click <em>Configure AI & RAG</em> in the sidebar and paste a Google Gemini API key to enable live generative synthesis grounded in your retrieved RAG chunks.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <!-- ========================================================= -->
+  <!-- MODAL: AI & RAG CONFIGURATION                             -->
+  <!-- ========================================================= -->
+  <div id="config-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-6 space-y-5 border border-indigo-500/30">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="cpu" class="w-5 h-5 text-indigo-400"></i>
+          AI Engine & RAG Knowledge Base Configuration
+        </h3>
+        <button onclick="closeConfigModal()" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-200 mb-1.5">Google Gemini API Key (Optional)</label>
+          <input id="gemini-api-key-input" type="password" placeholder="AIzaSy... (Leave blank to use Built-in RAG Synthesis Engine)" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3.5 py-2.5 text-white focus:border-indigo-500 focus:outline-none" />
+          <p class="text-[11px] text-slate-400 mt-1.5">
+            Stored locally in your browser's <code class="text-indigo-300">localStorage</code>. When provided, retrieved RAG chunks from your uploaded PDFs are sent as grounded context to <code class="text-indigo-300">gemini-2.5-flash</code>.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-navy-950 border border-slate-800 space-y-2">
+          <div class="font-semibold text-white">RAG Source Priority Hierarchy (Active)</div>
+          <ol class="list-decimal list-inside text-slate-400 space-y-1">
+            <li>User Uploaded Syllabus & Lecture Notes (PDF / DOCX / PPTX)</li>
+            <li>Official VTU 1BCS305 (2025 Scheme) Verified Syllabus</li>
+            <li>Horowitz & Sahni Reference Textbook Mapping</li>
+            <li>Verified VTU Question Bank & Solved C Examples</li>
+          </ol>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <button onclick="resetAllAppData()" class="text-xs text-rose-400 hover:text-rose-300 underline">Reset Local Data</button>
+        <div class="flex gap-2">
+          <button onclick="closeConfigModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-semibold text-slate-300">Cancel</button>
+          <button onclick="saveAIConfig()" class="gradient-btn px-5 py-2 rounded-xl text-xs font-bold text-white">Save Configuration</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ========================================================= -->
+  <!-- MODAL: RESOURCE VIEWER                                    -->
+  <!-- ========================================================= -->
+  <div id="resource-viewer-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col border border-indigo-500/30">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span id="viewer-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/20 text-indigo-300">Module 1</span>
+          <h3 id="viewer-title" class="text-base font-bold text-white mt-1">Resource Title</h3>
+        </div>
+        <button onclick="closeResourceViewer()" class="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="viewer-body" class="p-6 overflow-y-auto text-xs sm:text-sm text-slate-200 space-y-4 leading-relaxed font-sans"></div>
+    </div>
+  </div>
+  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT & VERIFIED 1BCS305 KNOWLEDGE BASE    -->
+  <!-- ========================================================= -->
+  <script>
+    // Configure PDF.js worker
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    // ===========================================================
+    // 1. VERIFIED OFFICIAL VTU 1BCS305 (2025 SCHEME) SYLLABUS
+    // ===========================================================
+    const VTU_1BCS305_SYLLABUS = [
+      {
+        module: 1,
+        title: "Introduction, Pointers, Arrays, Structures, Polynomials & Sparse Matrices",
+        co: "CO1",
+        textbookRef: "Horowitz, Sahni, Anderson-Freed (2nd Ed) – Ch 1.2, Ch 2.1–2.5",
+        topics: [
+          "Data Structures: Definition, Classifications (Primitive & Non-Primitive), Data Structure Operations",
+          "Pointers and Dynamic Memory Allocation Functions (malloc, calloc, realloc, free)",
+          "Arrays and Dynamically Allocated Arrays (1D & 2D dynamic array allocation)",
+          "Structures and Unions, Self-Referential Structures",
+          "Polynomials: Abstract Data Type, Representation using Array of Structures, Polynomial Addition",
+          "Sparse Matrices: Definition, Triplet Representation, Simple Transpose & Fast Transpose Algorithm"
+        ],
+        keywords: ["pointer", "malloc", "calloc", "realloc", "free", "dynamic memory", "array", "structure", "union", "self-referential", "polynomial", "sparse matrix", "triplet", "fast transpose", "primitive", "non-primitive"]
+      },
+      {
+        module: 2,
+        title: "Stacks, Stack Applications & Linear Queues",
+        co: "CO2",
+        textbookRef: "Horowitz, Sahni, Anderson-Freed (2nd Ed) – Ch 3.1–3.3, 3.6",
+        topics: [
+          "Stacks: Definition, Stack ADT, Array Representation and Primitive Operations (Push, Pop, Display)",
+          "Stacks using Dynamic Arrays (Doubling capacity strategy)",
+          "Stack Applications: Polish Notation (Infix, Prefix, Postfix)",
+          "Infix to Postfix Conversion Algorithm and Manual Tracing",
+          "Evaluation of Postfix Expression Algorithm and C Implementation",
+          "Queues: Definition, Queue ADT, Array Representation and Operations (Enqueue, Dequeue)"
+        ],
+        keywords: ["stack", "push", "pop", "overflow", "underflow", "polish notation", "infix", "postfix", "prefix", "evaluation", "precedence", "associativity", "queue", "linear queue", "fifo", "lifo"]
+      },
+      {
+        module: 3,
+        title: "Circular Queues & Linked Lists",
+        co: "CO3",
+        textbookRef: "Horowitz, Sahni, Anderson-Freed (2nd Ed) – Ch 3.4, 3.7, Ch 4.1–4.3, 4.5, 4.7.1, 4.8",
+        topics: [
+          "Circular Queues: Array Representation, Modulo Arithmetic, Dynamic Circular Queues",
+          "Multiple Stacks and Multiple Queues in a Single Array",
+          "Linked Lists: Singly Linked Lists (SLL) and Chains, Representing Chains in C",
+          "Linked Stacks and Linked Queues",
+          "Additional Singly Linked List Operations: Inverting/Reversing a Chain, Concatenating Chains",
+          "Sparse Matrix Linked Representation (Header nodes, row/column circular chains)",
+          "Doubly Linked Lists (DLL): Structure, Insertion and Deletion Operations"
+        ],
+        keywords: ["circular queue", "modulo", "multiple stacks", "linked list", "singly linked", "chain", "node", "linked stack", "linked queue", "invert", "reverse list", "concatenate", "doubly linked", "dll", "header node"]
+      },
+      {
+        module: 4,
+        title: "Trees, Binary Trees & Binary Search Trees (BST)",
+        co: "CO4",
+        textbookRef: "Horowitz, Sahni, Anderson-Freed (2nd Ed) – Ch 5.1–5.3, 5.5, 5.7, 5.11.1",
+        topics: [
+          "Trees: Terminology (Root, Degree, Height/Depth, Siblings, Ancestors, Forest), General Tree to Binary Tree Conversion",
+          "Binary Trees: Definition, Properties (Max nodes at level i, Max nodes of height k, Leaf vs Degree-2 nodes)",
+          "Binary Tree Representations: Array Representation and Linked Representation",
+          "Binary Tree Traversals: Inorder, Preorder, Postorder (Recursive & Iterative), Level-order Traversal",
+          "Threaded Binary Trees: Inorder Threading, Advantages and Insertion",
+          "Binary Search Trees (BST): Definition, Searching, Insertion, Deletion (3 Cases), Counting Distinct Binary Trees (Catalan Number)"
+        ],
+        keywords: ["tree", "binary tree", "root", "height", "degree", "complete binary tree", "strictly binary", "inorder", "preorder", "postorder", "level order", "threaded binary tree", "binary search tree", "bst", "catalan"]
+      },
+      {
+        module: 5,
+        title: "Graphs, Hashing & Priority Queues",
+        co: "CO5",
+        textbookRef: "Horowitz, Sahni, Anderson-Freed (2nd Ed) – Ch 6.1–6.2, Ch 8.1–8.3, Ch 9.1–9.2",
+        topics: [
+          "Graphs: Terminology, Graph ADT, Representations (Adjacency Matrix, Adjacency Lists, Adjacency Multilists)",
+          "Elementary Graph Operations: Depth First Search (DFS) and Breadth First Search (BFS), Connected Components",
+          "Hashing: Introduction, Hash Functions (Division, Mid-Square, Folding, Digit Analysis)",
+          "Static Hashing: Overflow Handling (Linear Probing, Quadratic Probing, Double Hashing, Chaining)",
+          "Dynamic Hashing: Extendible Hashing using Directories",
+          "Priority Queues: Single-Ended and Double-Ended Priority Queues (DEPQ), Leftist Trees (Height-Biased & Weight-Biased)"
+        ],
+        keywords: ["graph", "adjacency matrix", "adjacency list", "dfs", "depth first", "bfs", "breadth first", "connected components", "hashing", "hash function", "collision", "linear probing", "chaining", "dynamic hashing", "extendible hashing", "priority queue", "depq", "leftist tree"]
+      }
+    ];
+    // ===========================================================
+    // 2. PRE-LOADED STUDY RESOURCES, C PROGRAMS & DIAGRAMS
+    // ===========================================================
+    const DEFAULT_RESOURCES = [
+      {
+        id: "res-sys-1bcs305",
+        title: "Official VTU 1BCS305 Syllabus (2025 Scheme)",
+        module: "ALL",
+        type: "Syllabus",
+        sourcePriority: 2,
+        summary: "Complete 5-Module VTU 3rd Semester CSE syllabus for Data Structures and Applications (1BCS305) with COs and textbook references.",
+        content: VTU_1BCS305_SYLLABUS.map(m => `MODULE ${m.module}: ${m.title} (${m.co})\nRef: ${m.textbookRef}\nTopics:\n- ${m.topics.join('\n- ')}`).join('\n\n')
+      },
+      {
+        id: "res-m1-notes",
+        title: "Module 1 Notes & C Code: Sparse Matrix Fast Transpose & Polynomials",
+        module: "1",
+        type: "C Program",
+        sourcePriority: 3,
+        summary: "Triplet representation of Sparse Matrix, Fast Transpose O(columns + terms) C algorithm, and Dynamic Memory Allocation.",
+        content: `MODULE 1: SPARSE MATRICES & DYNAMIC MEMORY ALLOCATION
+1. Dynamic Memory Allocation in C (<stdlib.h>):
+- malloc(size): Allocates uninitialized contiguous block of 'size' bytes.
+- calloc(n, size): Allocates n blocks of 'size' bytes and initializes all bits to 0.
+- realloc(ptr, new_size): Resizes previously allocated heap block.
+- free(ptr): Deallocates heap memory to prevent memory leaks.
+2. Sparse Matrix Triplet Representation:
+A matrix with majority zero elements is stored as an array of structs:
+typedef struct { int row; int col; int value; } term;
+term a[MAX_TERMS];
+- a[0].row = total rows, a[0].col = total columns, a[0].value = non-zero count.
+3. Fast Transpose C Implementation (Time Complexity: O(cols + terms)):
+void fastTranspose(term a[], term b[]) {
+    int rowTerms[MAX_COL], startingPos[MAX_COL];
+    int i, j, numCols = a[0].col, numTerms = a[0].value;
+    b[0].row = numCols; b[0].col = a[0].row; b[0].value = numTerms;
+    if (numTerms > 0) {
+        for (i = 0; i < numCols; i++) rowTerms[i] = 0;
+        for (i = 1; i <= numTerms; i++) rowTerms[a[i].col]++;
+        startingPos[0] = 1;
+        for (i = 1; i < numCols; i++)
+            startingPos[i] = startingPos[i - 1] + rowTerms[i - 1];
+        for (i = 1; i <= numTerms; i++) {
+            j = startingPos[a[i].col]++;
+            b[j].row = a[i].col;
+            b[j].col = a[i].row;
+            b[j].value = a[i].value;
+        }
+    }
+}`
+      },
+      {
+        id: "res-m2-notes",
+        title: "Module 2 Notes & C Code: Infix to Postfix & Postfix Evaluation",
+        module: "2",
+        type: "C Program",
+        sourcePriority: 3,
+        summary: "Stack ADT using dynamic arrays, operator precedence table, Infix-to-Postfix conversion, and Postfix evaluation C code.",
+        content: `MODULE 2: STACKS, POLISH NOTATION & LINEAR QUEUES
+1. Stack ADT (LIFO - Last In First Out):
+- Operations: push(item), pop(), peek(), isFull(), isEmpty(). All take O(1) time.
+- Dynamic Stack Doubling: When top == capacity - 1, call realloc(stack, 2 * capacity * sizeof(element)). Amortized push time remains O(1).
+2. Operator Precedence (In-Stack vs Incoming):
+- Parentheses '(': ISP = 0, ICP = 20
+- Exponentiation '^': ISP = 13, ICP = 14 (Right-associative)
+- Multiplication/Division/Modulus '*, /, %': ISP = 13, ICP = 13
+- Addition/Subtraction '+, -': ISP = 12, ICP = 12
+3. C Function for Postfix Evaluation:
+int evalPostfix(char expr[]) {
+    int stack[100], top = -1, i = 0;
+    char ch;
+    while ((ch = expr[i++]) != '\\0') {
+        if (isdigit(ch)) {
+            stack[++top] = ch - '0';
+        } else {
+            int op2 = stack[top--];
+            int op1 = stack[top--];
+            switch(ch) {
+                case '+': stack[++top] = op1 + op2; break;
+                case '-': stack[++top] = op1 - op2; break;
+                case '*': stack[++top] = op1 * op2; break;
+                case '/': stack[++top] = op1 / op2; break;
+                case '^': stack[++top] = (int)pow(op1, op2); break;
+            }
+        }
+    }
+    return stack[top];
+}`
+      },
+      {
+        id: "res-m3-notes",
+        title: "Module 3 Notes & C Code: Circular Queues, SLL Inversion & Doubly Linked Lists",
+        module: "3",
+        type: "C Program",
+        sourcePriority: 3,
+        summary: "Circular queue modulo arithmetic, Singly Linked List reversal (invert), and Doubly Linked List node operations.",
+        content: `MODULE 3: CIRCULAR QUEUES & LINKED LISTS
+1. Circular Queue Conditions (Capacity MAX):
+- Empty condition: front == rear
+- Full condition (leaving 1 slot empty): (rear + 1) % MAX == front
+- Enqueue: rear = (rear + 1) % MAX; cq[rear] = item;
+- Dequeue: front = (front + 1) % MAX; return cq[front];
+2. Inverting (Reversing) a Singly Linked List in O(n) Time & O(1) Space:
+typedef struct node *listPointer;
+struct node { int data; listPointer link; };
+listPointer invert(listPointer lead) {
+    listPointer middle = NULL, trail;
+    while (lead) {
+        trail = middle;
+        middle = lead;
+        lead = lead->link;
+        middle->link = trail;
+    }
+    return middle;
+}
+3. Doubly Linked List (DLL) Node Structure:
+typedef struct dnode *dPointer;
+struct dnode {
+    dPointer llink;
+    int data;
+    dPointer rlink;
+};
+- Insertion to right of node 'p':
+  newnode->llink = p;
+  newnode->rlink = p->rlink;
+  p->rlink->llink = newnode;
+  p->rlink = newnode;`
+      },
+      {
+        id: "res-m4-notes",
+        title: "Module 4 Notes & C Code: Binary Tree Traversals, Threaded Trees & BST",
+        module: "4",
+        type: "C Program",
+        sourcePriority: 3,
+        summary: "Binary tree lemmas, recursive & iterative traversals, Inorder Threaded Binary Trees, and BST insertion/deletion.",
+        content: `MODULE 4: TREES, BINARY TREES & BINARY SEARCH TREES
+1. Key Binary Tree Lemmas (Horowitz & Sahni):
+- Lemma 1: Maximum number of nodes on level i is 2^(i-1) for i >= 1.
+- Lemma 2: Maximum number of nodes in a binary tree of depth k is 2^k - 1 for k >= 1.
+- Lemma 3: For any non-empty binary tree, if n0 is the number of leaf nodes and n2 is the number of nodes of degree 2, then n0 = n2 + 1.
+2. Recursive Binary Tree Traversals (Time: O(n), Space: O(h)):
+void inorder(treePointer ptr) {
+    if (ptr) {
+        inorder(ptr->leftChild);
+        printf("%d ", ptr->data);
+        inorder(ptr->rightChild);
+    }
+}
+3. Inorder Threaded Binary Tree:
+- Replaces NULL leftChild with pointer to Inorder Predecessor (leftThread = TRUE).
+- Replaces NULL rightChild with pointer to Inorder Successor (rightThread = TRUE).
+- Eliminates recursion/stack overhead during traversal.
+4. Counting Distinct Binary Trees with n nodes:
+- Number of distinct binary trees = Catalan Number C(n) = (1 / (n + 1)) * (2n choose n).`
+      },
+      {
+        id: "res-m5-notes",
+        title: "Module 5 Notes & C Code: BFS/DFS Graph Traversals, Hashing & Leftist Trees",
+        module: "5",
+        type: "Lecture Notes",
+        sourcePriority: 3,
+        summary: "Adjacency matrix vs adjacency list, DFS & BFS C implementations, Static/Dynamic Hashing collision resolution, and Leftist Trees.",
+        content: `MODULE 5: GRAPHS, HASHING & PRIORITY QUEUES
+1. Graph Representations & Traversals:
+- Adjacency Matrix: Space O(V^2). Best for dense graphs.
+- Adjacency List: Space O(V + E). Best for sparse graphs.
+- DFS (Depth First Search): Uses recursion/stack. Time: O(V + E) using adjacency list, O(V^2) using matrix.
+- BFS (Breadth First Search): Uses FIFO Queue. Finds shortest path in unweighted graphs. Time: O(V + E).
+2. Static & Dynamic Hashing:
+- Hash Functions: Division (h(k) = k mod m, m prime), Mid-Square, Folding.
+- Collision Resolution:
+  a) Open Addressing: Linear Probing h(k, i) = (h'(k) + i) mod m (suffers from primary clustering), Quadratic Probing, Double Hashing.
+  b) Separate Chaining: Linked list at each bucket.
+- Dynamic Hashing (Extendible Hashing): Uses a directory of size 2^d (global depth d) pointing to buckets with local depth l, allowing directory doubling without rehashing the entire file.
+3. Leftist Trees (Height-Biased Leftist Tree - HBLT):
+- shortest(x): length of shortest path from x to an external node. shortest(NULL) = 0.
+- Leftist Property: For every internal node x, shortest(leftChild(x)) >= shortest(rightChild(x)).
+- Rightmost path from root has at most floor(log2(n + 1)) nodes, enabling O(log n) meld/merge!`
+      },
+      {
+        id: "res-diagrams-cheatsheet",
+        title: "1BCS305 Master Complexity & Data Structure Diagrams Reference",
+        module: "ALL",
+        type: "Diagram & Complexity",
+        sourcePriority: 3,
+        summary: "Complete Time & Space complexity comparison table and ASCII structural diagrams for all 5 VTU modules.",
+        content: `VTU 1BCS305 TIME & SPACE COMPLEXITY CHEAT SHEET
+
+Data Structure / Algorithm | Average Time | Worst Time | Space <br> ------------------------------------|--------------|------------|------- <br> Sparse Matrix Simple Transpose      | O(cols*terms)| O(c * t)   | O(t) <br> Sparse Matrix Fast Transpose        | O(cols+terms)| O(c + t)   | O(c+t) <br> Stack Push / Pop (Array/Linked)     | O(1)         | O(1)       | O(n) <br> Infix to Postfix / Postfix Eval     | O(n)         | O(n)       | O(n) <br> Circular Queue Enqueue / Dequeue    | O(1)         | O(1)       | O(n) <br> Singly Linked List Reversal         | O(n)         | O(n)       | O(1) <br> Binary Tree Traversals              | O(n)         | O(n)       | O(h) <br> BST Search / Insert / Delete        | O(log n)     | O(n)       | O(h) <br> Graph BFS / DFS (Adjacency List)    | O(V + E)     | O(V + E)   | O(V) <br> Graph BFS / DFS (Adjacency Matrix)  | O(V^2)       | O(V^2)     | O(V^2) <br> Hash Table Search (Chaining)        | O(1 + alpha) | O(n)       | O(n) <br> Leftist Tree Meld / Insert / DelMin | O(log n)     | O(log n)   | O(n)`
+
+      }
+    ];
+    // ===========================================================
+    // 3. VERIFIED VTU 1BCS305 QUESTION BANK (ALL 5 MODULES)
+    // ===========================================================
+    const VTU_QUESTION_BANK = [
+      // MODULE 1
+      { id: "q1-1", module: 1, marks: 2, category: "2M", bloom: "L1", question: "Define Data Structure. Differentiate between primitive and non-primitive data structures with examples.", topic: "Introduction & Classifications" },
+      { id: "q1-2", module: 1, marks: 2, category: "2M", bloom: "L2", question: "Differentiate between malloc() and calloc() functions in C with their syntax.", topic: "Dynamic Memory Allocation" },
+      { id: "q1-3", module: 1, marks: 5, category: "5M", bloom: "L2", question: "Explain self-referential structures and unions in C with suitable code snippets.", topic: "Structures and Unions" },
+      { id: "q1-4", module: 1, marks: 8, category: "C-Program", bloom: "L3", question: "Write a C program to represent two polynomials using an array of structures and perform polynomial addition.", topic: "Polynomials" },
+      { id: "q1-5", module: 1, marks: 10, category: "Algorithm", bloom: "L3", question: "Define Sparse Matrix. Write the Fast Transpose algorithm/C function to transpose a sparse matrix in triplet form and analyze its time complexity.", topic: "Sparse Matrices" },
+      { id: "q1-6", module: 1, marks: 8, category: "Diagram", bloom: "L3", question: "Represent the given 6x6 sparse matrix in Triplet form and trace the rowTerms[] and startingPos[] arrays for Fast Transpose.", topic: "Sparse Matrices" },
+      { id: "q1-7", module: 1, marks: 5, category: "C-Program", bloom: "L3", question: "Write a C function to dynamically allocate a 2D array of size rows x cols using pointers and free the allocated memory.", topic: "Dynamically Allocated Arrays" },
+      // MODULE 2
+      { id: "q2-1", module: 2, marks: 2, category: "2M", bloom: "L1", question: "Define Stack ADT. List the stack overflow and underflow conditions in array representation.", topic: "Stacks" },
+      { id: "q2-2", module: 2, marks: 2, category: "2M", bloom: "L2", question: "Convert the infix expression (A + B) * (C - D) / E into its equivalent postfix expression.", topic: "Polish Notation" },
+      { id: "q2-3", module: 2, marks: 5, category: "5M", bloom: "L2", question: "Explain how stacks are implemented using dynamic arrays with array-doubling strategy.", topic: "Dynamic Stacks" },
+      { id: "q2-4", module: 2, marks: 8, category: "C-Program", bloom: "L3", question: "Write a C program to convert a valid parenthesized Infix expression to Postfix expression using a stack.", topic: "Infix to Postfix" },
+      { id: "q2-5", module: 2, marks: 8, category: "Algorithm", bloom: "L3", question: "Write an algorithm/C function to evaluate a Postfix expression and trace it for the input: 6 2 3 + - 3 8 2 / + * 2 ^ 3 +", topic: "Postfix Evaluation" },
+      { id: "q2-6", module: 2, marks: 6, category: "5M", bloom: "L2", question: "Define Linear Queue. Write C functions for insertq() and deleteq() using arrays and explain the drawback of linear queues.", topic: "Linear Queues" },
+      { id: "q2-7", module: 2, marks: 8, category: "Diagram", bloom: "L3", question: "Trace the stack contents step-by-step for converting A $ B * C - D + E / F / (G + H) into postfix form.", topic: "Infix to Postfix" },
+      // MODULE 3
+      { id: "q3-1", module: 3, marks: 2, category: "2M", bloom: "L1", question: "Why is a Circular Queue preferred over a Linear Queue? Write the full and empty conditions for a circular queue.", topic: "Circular Queues" },
+      { id: "q3-2", module: 3, marks: 2, category: "2M", bloom: "L1", question: "Compare Singly Linked List (SLL) and Doubly Linked List (DLL) with respect to memory and traversal.", topic: "Linked Lists" },
+      { id: "q3-3", module: 3, marks: 8, category: "C-Program", bloom: "L3", question: "Write C functions to implement Circular Queue insertion, deletion, and display operations using dynamic arrays.", topic: "Circular Queues" },
+      { id: "q3-4", module: 3, marks: 8, category: "C-Program", bloom: "L3", question: "Write C functions for the following operations on a Singly Linked List: (i) Invert (reverse) a list (ii) Concatenate two lists.", topic: "Singly Linked Lists" },
+      { id: "q3-5", module: 3, marks: 10, category: "C-Program", bloom: "L3", question: "Write C functions to implement Linked Stack (push and pop) and Linked Queue (enqueue and dequeue).", topic: "Linked Stacks & Queues" },
+      { id: "q3-6", module: 3, marks: 8, category: "Diagram", bloom: "L2", question: "Explain the linked representation of a Sparse Matrix using header nodes and draw the diagram for a 4x4 sparse matrix.", topic: "Sparse Matrix Linked Representation" },
+      { id: "q3-7", module: 3, marks: 8, category: "Algorithm", bloom: "L3", question: "Write C functions to insert a node before a given node and delete a specified node in a Doubly Linked List.", topic: "Doubly Linked Lists" },
+      // MODULE 4
+      { id: "q4-1", module: 4, marks: 2, category: "2M", bloom: "L1", question: "Define Strictly Binary Tree, Complete Binary Tree, and Skewed Binary Tree with examples.", topic: "Binary Trees" },
+      { id: "q4-2", module: 4, marks: 2, category: "2M", bloom: "L2", question: "How many distinct binary trees can be constructed with n = 4 nodes? State the formula.", topic: "Counting Binary Trees" },
+      { id: "q4-3", module: 4, marks: 6, category: "5M", bloom: "L2", question: "State and prove the lemma relating the number of leaf nodes (n0) and nodes of degree 2 (n2) in a binary tree.", topic: "Binary Tree Properties" },
+      { id: "q4-4", module: 4, marks: 8, category: "C-Program", bloom: "L3", question: "Write recursive C functions for Inorder, Preorder, and Postorder traversals of a binary tree, plus iterative Inorder traversal.", topic: "Tree Traversals" },
+      { id: "q4-5", module: 4, marks: 8, category: "Diagram", bloom: "L2", question: "Explain Inorder Threaded Binary Trees. Construct an inorder threaded binary tree for the elements: 50, 30, 70, 20, 40, 60, 80.", topic: "Threaded Binary Trees" },
+      { id: "q4-6", module: 4, marks: 10, category: "C-Program", bloom: "L3", question: "Define Binary Search Tree (BST). Write C functions to insert a key and delete a node (handling all 3 cases) from a BST.", topic: "Binary Search Trees" },
+      { id: "q4-7", module: 4, marks: 6, category: "Diagram", bloom: "L3", question: "Construct a Binary Tree from the given traversals: Inorder: D B E A F C G and Preorder: A B D E C F G. Find its Postorder traversal.", topic: "Tree Construction" },
+      // MODULE 5
+      { id: "q5-1", module: 5, marks: 2, category: "2M", bloom: "L1", question: "Define Graph ADT. Differentiate between Adjacency Matrix and Adjacency List representations.", topic: "Graphs" },
+      { id: "q5-2", module: 5, marks: 2, category: "2M", bloom: "L1", question: "What is Hash Collision? List any two collision resolution techniques in static hashing.", topic: "Hashing" },
+      { id: "q5-3", module: 5, marks: 8, category: "C-Program", bloom: "L3", question: "Write C functions for Breadth First Search (BFS) and Depth First Search (DFS) graph traversals and trace both on a connected graph.", topic: "Elementary Graph Operations" },
+      { id: "q5-4", module: 5, marks: 8, category: "5M", bloom: "L3", question: "Explain Static Hashing and Collision Resolution using Linear Probing and Chaining. Insert keys {23, 43, 13, 27, 39} into a hash table of size 10.", topic: "Static Hashing" },
+      { id: "q5-5", module: 5, marks: 6, category: "5M", bloom: "L2", question: "Explain Dynamic Hashing (Extendible Hashing) using directories and bucket splitting with an illustrative diagram.", topic: "Dynamic Hashing" },
+      { id: "q5-6", module: 5, marks: 8, category: "Diagram", bloom: "L3", question: "Define a Height-Biased Leftist Tree (HBLT). Explain the meld operation and trace melding two min-leftist trees.", topic: "Leftist Trees" },
+      { id: "q5-7", module: 5, marks: 6, category: "5M", bloom: "L2", question: "Differentiate between Single-Ended and Double-Ended Priority Queues (DEPQ). Explain Min-Max Heap / Symmetric Min-Max Heap concepts.", topic: "Priority Queues" }
+    ];
+    // ===========================================================
+    // 4. VERIFIED QUIZ BANK (MCQ & TRUE/FALSE ACROSS 5 MODULES)
+    // ===========================================================
+    const VTU_QUIZ_BANK = [
+      // Module 1
+      { module: 1, type: "MCQ", difficulty: "Easy", q: "Which C library function allocates memory for an array of elements and initializes all bytes to zero?", options: ["malloc()", "calloc()", "realloc()", "free()"], ans: 1, exp: "calloc(n, size) allocates contiguous memory for n elements and initializes every byte to 0, whereas malloc() leaves garbage values." },
+      { module: 1, type: "MCQ", difficulty: "Medium", q: "What is the time complexity of the Fast Transpose algorithm for a sparse matrix with 'c' columns and 't' non-zero terms?", options: ["O(c * t)", "O(c + t)", "O(t^2)", "O(c^2)"], ans: 1, exp: "Fast Transpose uses rowTerms[] and startingPos[] arrays in two linear passes, achieving O(columns + terms) time complexity." },
+      { module: 1, type: "TF", difficulty: "Easy", q: "True or False: A structure in C that contains a pointer to a structure of its own type is called a self-referential structure.", options: ["True", "False"], ans: 0, exp: "True. Self-referential structures (e.g., struct node { int data; struct node *link; };) form the basis of linked lists and trees." },
+      { module: 1, type: "MCQ", difficulty: "Medium", q: "In triplet representation of a sparse matrix a[], what does a[0].value store?", options: ["Total number of rows", "Total number of columns", "Total number of non-zero elements", "Total number of zero elements"], ans: 2, exp: "Index 0 acts as the header tuple: a[0].row = total rows, a[0].col = total columns, and a[0].value = count of non-zero elements." },
+      { module: 1, type: "MCQ", difficulty: "Hard", q: "If a polynomial P(x) = 3x^14 + 2x^8 + 1 is represented using an array of non-zero (coef, expon) structures, how many array elements are required?", options: ["15", "14", "3", "6"], ans: 2, exp: "Only non-zero terms are stored in the structure array representation, requiring just 3 elements instead of 15." },
+      // Module 2
+      { module: 2, type: "MCQ", difficulty: "Easy", q: "What is the postfix equivalent of the infix expression: A + B * C?", options: ["+ A * B C", "A B C * +", "A B + C *", "A B * C +"], ans: 1, exp: "Multiplication (*) has higher precedence than addition (+), so B * C is evaluated first (B C *), followed by A + (B C *) -> A B C * +." },
+      { module: 2, type: "MCQ", difficulty: "Medium", q: "What is the result of evaluating the postfix expression: 6 2 3 + - 3 8 2 / + * ?", options: ["7", "5", "14", "1"], ans: 0, exp: "2+3=5; 6-5=1; 8/2=4; 3+4=7; 1*7 = 7." },
+      { module: 2, type: "TF", difficulty: "Easy", q: "True or False: In a dynamically allocated stack using array doubling, the amortized time complexity of a push operation is O(1).", options: ["True", "False"], ans: 0, exp: "True. Although copying elements during doubling takes O(n), it happens infrequently enough that the amortized cost per push is O(1)." },
+      { module: 2, type: "MCQ", difficulty: "Medium", q: "In standard infix-to-postfix conversion, which operator has higher In-Coming Precedence (ICP) than In-Stack Precedence (ISP) due to right-associativity?", options: ["+", "*", "^ (Exponentiation)", "/"], ans: 2, exp: "Exponentiation (^) is right-associative, so its incoming precedence (14) is strictly greater than its in-stack precedence (13)." },
+      { module: 2, type: "MCQ", difficulty: "Easy", q: "What is the primary drawback of a simple array-based Linear Queue?", options: ["O(n) enqueue time", "False overflow when rear == MAX-1 even if front > 0", "Requires pointers", "Cannot store integers"], ans: 1, exp: "In a linear queue, deleted slots at the front cannot be reused without shifting elements, causing premature overflow." },
+      // Module 3
+      { module: 3, type: "MCQ", difficulty: "Easy", q: "In a circular queue of size MAX implemented with an array (leaving one slot empty to distinguish full vs empty), what is the Queue Full condition?", options: ["rear == MAX - 1", "(rear + 1) % MAX == front", "front == rear", "(front + 1) % MAX == rear"], ans: 1, exp: "When the next circular position of rear equals front, i.e., (rear + 1) % MAX == front, the circular queue is full." },
+      { module: 3, type: "MCQ", difficulty: "Medium", q: "What are the time and auxiliary space complexities of the standard in-place Singly Linked List inversion (reversal) algorithm using three pointers?", options: ["O(n) time, O(n) space", "O(n) time, O(1) space", "O(log n) time, O(1) space", "O(n^2) time, O(1) space"], ans: 1, exp: "Using lead, middle, and trail pointers reverses all links in a single traversal O(n) with constant O(1) auxiliary space." },
+      { module: 3, type: "TF", difficulty: "Easy", q: "True or False: Deleting a node given only a pointer to that node can be done in O(1) time in a Doubly Linked List without traversing from the head.", options: ["True", "False"], ans: 0, exp: "True. Because each DLL node maintains both llink and rlink pointers, neighbors can be updated directly in O(1) time." },
+      { module: 3, type: "MCQ", difficulty: "Hard", q: "In the linked representation of a sparse matrix (Horowitz & Sahni), how many header nodes are allocated for an m x n matrix with t non-zero elements?", options: ["m + n", "max(m, n) + 1", "t + 1", "m * n"], ans: 1, exp: "A master header node plus max(number of rows, number of columns) header nodes are linked in a circular chain." },
+      // Module 4
+      { module: 4, type: "MCQ", difficulty: "Easy", q: "In any non-empty binary tree, if n0 is the number of leaf nodes and n2 is the number of nodes with degree 2, which relation always holds?", options: ["n0 = n2", "n0 = n2 + 1", "n2 = n0 + 1", "n0 = 2 * n2"], ans: 1, exp: "By Lemma 3 in Horowitz & Sahni, the number of leaf nodes is always one more than the number of degree-2 nodes: n0 = n2 + 1." },
+      { module: 4, type: "MCQ", difficulty: "Medium", q: "Which traversal of a Binary Search Tree (BST) always visits keys in strictly ascending sorted order?", options: ["Preorder", "Postorder", "Inorder", "Level-order"], ans: 2, exp: "Inorder traversal visits Left Subtree -> Root -> Right Subtree, yielding keys in sorted ascending order for any valid BST." },
+      { module: 4, type: "MCQ", difficulty: "Hard", q: "How many structurally distinct binary trees can be formed with n = 3 nodes?", options: ["3", "4", "5", "6"], ans: 2, exp: "Using the Catalan number formula C(3) = (1/(3+1)) * (6 choose 3) = 20 / 4 = 5 distinct binary trees." },
+      { module: 4, type: "TF", difficulty: "Medium", q: "True or False: An Inorder Threaded Binary Tree utilizes NULL right-child pointers to point to the node's inorder successor.", options: ["True", "False"], ans: 0, exp: "True. NULL left pointers store threads to the inorder predecessor, and NULL right pointers store threads to the inorder successor." },
+      // Module 5
+      { module: 5, type: "MCQ", difficulty: "Easy", q: "Which data structure is used to implement Breadth First Search (BFS) traversal on a graph?", options: ["Stack", "Queue", "Priority Queue", "Leftist Tree"], ans: 1, exp: "BFS explores vertices level-by-level using a FIFO Queue." },
+      { module: 5, type: "MCQ", difficulty: "Medium", q: "What is the time complexity of Depth First Search (DFS) on a graph with V vertices and E edges represented using Adjacency Lists?", options: ["O(V^2)", "O(V + E)", "O(V * E)", "O(E log V)"], ans: 1, exp: "With adjacency lists, every vertex is visited once and every edge is examined twice (in undirected graphs), giving O(V + E)." },
+      { module: 5, type: "MCQ", difficulty: "Medium", q: "In a Height-Biased Leftist Tree (HBLT), which property must hold for every internal node x?", options: ["shortest(leftChild(x)) <= shortest(rightChild(x))", "shortest(leftChild(x)) >= shortest(rightChild(x))", "leftChild(x)->data < rightChild(x)->data", "Tree must be completely balanced"], ans: 1, exp: "In an HBLT, the shortest path to an external node from the left child is always greater than or equal to that from the right child." },
+      { module: 5, type: "TF", difficulty: "Medium", q: "True or False: Linear Probing in static hashing can lead to primary clustering, degrading average search performance.", options: ["True", "False"], ans: 0, exp: "True. Consecutive occupied slots merge into long clusters, increasing probe sequences during insertion and search." }
+    ];
+    // ===========================================================
+    // 5. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // ===========================================================
+    const STORAGE_KEYS = {
+      RESOURCES: 'vtu_1bcs305_rag_resources_v1',
+      QUIZ_HISTORY: 'vtu_1bcs305_quiz_history_v1',
+      PYQS: 'vtu_1bcs305_pyqs_v1',
+      STATS: 'vtu_1bcs305_stats_v1',
+      API_KEY: 'vtu_1bcs305_gemini_key_v1'
+    };
+    let appState = {
+      resources: [],
+      ragChunks: [],
+      quizHistory: [],
+      uploadedPYQs: [],
+      stats: { papersGenerated: 0 },
+      geminiApiKey: '',
+      currentPaper: null,
+      showAnswerKey: false,
+      showDetailedSol: false,
+      activeImpModule: 1,
+      activeImpCategory: 'ALL',
+      activeQuiz: null
+    };
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      buildRAGIndex();
+      updateDashboardStats();
+      renderSyllabus();
+      renderResourcesList();
+      selectImpModule(1);
+      populateAnswerPresets();
+      renderQuizHistory();
+      renderPYQList();
+      renderTrackerBars();
+      lucide.createIcons();
+    });
+    function loadPersistedState() {
+      try {
+        const savedRes = localStorage.getItem(STORAGE_KEYS.RESOURCES);
+        appState.resources = savedRes ? JSON.parse(savedRes) : [...DEFAULT_RESOURCES];
+        const savedQuiz = localStorage.getItem(STORAGE_KEYS.QUIZ_HISTORY);
+        appState.quizHistory = savedQuiz ? JSON.parse(savedQuiz) : [];
+        const savedPYQ = localStorage.getItem(STORAGE_KEYS.PYQS);
+        appState.uploadedPYQs = savedPYQ ? JSON.parse(savedPYQ) : [];
+        const savedStats = localStorage.getItem(STORAGE_KEYS.STATS);
+        appState.stats = savedStats ? JSON.parse(savedStats) : { papersGenerated: 0 };
+        const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
+        appState.geminiApiKey = savedKey || '';
+        updateAIStatusUI();
+      } catch (e) {
+        appState.resources = [...DEFAULT_RESOURCES];
+      }
+    }
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.RESOURCES, JSON.stringify(appState.resources));
+        localStorage.setItem(STORAGE_KEYS.QUIZ_HISTORY, JSON.stringify(appState.quizHistory));
+        localStorage.setItem(STORAGE_KEYS.PYQS, JSON.stringify(appState.uploadedPYQs));
+        localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(appState.stats));
+      } catch (e) {
+        showToast('Storage warning: Large file kept in active session memory.', 'amber');
+      }
+    }
+    // ===========================================================
+    // 6. CLIENT-SIDE RAG INDEXING & RETRIEVAL ENGINE
+    // ===========================================================
+    function detectModuleFromText(text) {
+      const lower = text.toLowerCase();
+      let bestMod = "ALL";
+      let maxHits = 0;
+      VTU_1BCS305_SYLLABUS.forEach(m => {
+        let hits = 0;
+        m.keywords.forEach(kw => {
+          if (lower.includes(kw)) hits++;
+        });
+        if (hits > maxHits) {
+          maxHits = hits;
+          bestMod = String(m.module);
+        }
+      });
+      return bestMod;
+    }
+    function buildRAGIndex() {
+      const chunks = [];
+      appState.resources.forEach(res => {
+        // Split content into ~650 char overlapping chunks for accurate retrieval
+        const raw = res.content || '';
+        const paragraphs = raw.split(/\n\n+/);
+        let buffer = '';
+        let chunkIdx = 0;
+        paragraphs.forEach(p => {
+          if ((buffer + '\n\n' + p).length > 750 && buffer.length > 0) {
+            chunks.push({
+              chunkId: `${res.id}-c${chunkIdx++}`,
+              docId: res.id,
+              docTitle: res.title,
+              module: res.module === 'ALL' ? detectModuleFromText(buffer) : res.module,
+              type: res.type,
+              priority: res.sourcePriority || (res.type === 'Uploaded' ? 1 : 3),
+              text: buffer.trim()
+            });
+            buffer = p;
+          } else {
+            buffer = buffer ? buffer + '\n\n' + p : p;
+          }
+        });
+        if (buffer.trim()) {
+          chunks.push({
+            chunkId: `${res.id}-c${chunkIdx++}`,
+            docId: res.id,
+            docTitle: res.title,
+            module: res.module === 'ALL' ? detectModuleFromText(buffer) : res.module,
+            type: res.type,
+            priority: res.sourcePriority || (res.type === 'Uploaded' ? 1 : 3),
+            text: buffer.trim()
+          });
+        }
+      });
+      appState.ragChunks = chunks;
+    }
+    function retrieveRAGContext(query, moduleFilter = 'ALL', topK = 4) {
+      const tokens = query.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length > 2);
+      const scored = appState.ragChunks.map(chunk => {
+        const lowerText = (chunk.docTitle + ' ' + chunk.text).toLowerCase();
+        let score = 0;
+        // Priority boost: Uploaded files get +6, Official Syllabus +4
+        if (chunk.priority === 1) score += 6;
+        else if (chunk.priority === 2) score += 4;
+        else score += 1;
+        if (moduleFilter !== 'ALL' && chunk.module === String(moduleFilter)) {
+          score += 5;
+        }
+        tokens.forEach(tok => {
+          if (lowerText.includes(tok)) score += 2;
+        });
+        return { ...chunk, score };
+      });
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, topK);
+    }
+    // ===========================================================
+    // 7. REAL FILE EXTRACTION (PDF.JS, DOCX/PPTX VIA JSZIP, TXT)
+    // ===========================================================
+    async function extractTextFromFile(file) {
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (ext === 'pdf') {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        let fullText = '';
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          const strings = content.items.map(item => item.str);
+          fullText += `\n--- Page ${i} ---\n` + strings.join(' ');
+        }
+        return fullText.trim();
+      } else if (ext === 'docx' || ext === 'pptx') {
+        const arrayBuffer = await file.arrayBuffer();
+        const zip = await JSZip.loadAsync(arrayBuffer);
+        let extracted = '';
+        const xmlFiles = Object.keys(zip.files).filter(name =>
+          (ext === 'docx' && name.startsWith('word/document')) ||
+          (ext === 'pptx' && name.startsWith('ppt/slides/slide'))
+        );
+        for (const filename of xmlFiles) {
+          const xmlStr = await zip.files[filename].async('string');
+          const plain = xmlStr.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+          extracted += '\n' + plain;
+        }
+        return extracted.trim() || await file.text();
+      } else {
+        return await file.text();
+      }
+    }
+    async function handleResourceUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      const progBar = document.getElementById('upload-progress-bar');
+      const progText = document.getElementById('upload-progress-text');
+      progBar.classList.remove('hidden');
+      for (const file of files) {
+        try {
+          progText.textContent = `Extracting & indexing "${file.name}" into 1BCS305 RAG store...`;
+          const text = await extractTextFromFile(file);
+          if (!text || text.length < 10) {
+            showToast(`Could not extract readable text from ${file.name}.`, 'rose');
+            continue;
+          }
+          const detectedMod = detectModuleFromText(text);
+          const newDoc = {
+            id: 'user-doc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            title: file.name,
+            module: detectedMod,
+            type: 'Uploaded',
+            sourcePriority: 1,
+            summary: `User uploaded study document (${Math.round(text.length / 1024 * 10) / 10} KB extracted text). Auto-mapped to ${detectedMod === 'ALL' ? 'All Modules' : 'Module ' + detectedMod}.`,
+            content: text
+          };
+          appState.resources.unshift(newDoc);
+          showToast(`Indexed "${file.name}" into RAG (Module ${detectedMod})!`, 'emerald');
+        } catch (err) {
+          showToast(`Error reading ${file.name}: ${err.message}`, 'rose');
+        }
+      }
+      progBar.classList.add('hidden');
+      event.target.value = '';
+      buildRAGIndex();
+      persistState();
+      renderResourcesList();
+      updateDashboardStats();
+    }
+    // ===========================================================
+    // 8. LIVE GEMINI API HELPER (WITH AUTOMATIC RAG FALLBACK)
+    // ===========================================================
+    async function callGeminiWithRAG(prompt, ragChunks) {
+      const apiKey = appState.geminiApiKey?.trim();
+      if (!apiKey) return null; // Caller will gracefully use deterministic RAG synthesis
+      const contextText = ragChunks.map((c, idx) =>
+        `[Source ${idx + 1}: ${c.docTitle} | Module ${c.module}]\n${c.text}`
+      ).join('\n\n---\n\n');
+      const fullPrompt = `You are a VTU (Visvesvaraya Technological University) Computer Science Professor for 3rd Semester Subject: Data Structures and Applications (1BCS305, 2025 Scheme).
+Strictly ground your response in the retrieved course resources below. Cite the source document names. Do not invent out-of-syllabus topics.
+RETRIEVED RAG CONTEXT:
+${contextText}
+TASK:
+${prompt}`;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: fullPrompt }] }]
+          })
+        });
+        if (!res.ok) throw new Error(`API HTTP ${res.status}`);
+        const data = await res.json();
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+      } catch (err) {
+        showToast('Gemini API fallback: Using built-in RAG Synthesis Engine.', 'amber');
+        return null;
+      }
+    }
+    // ===========================================================
+    // 9. AI QUESTION PAPER GENERATOR LOGIC
+    // ===========================================================
+    function syncPaperMarksPreset() {
+      const marks = document.getElementById('qp-marks').value;
+      const numQInput = document.getElementById('qp-num-q');
+      const modSelect = document.getElementById('qp-module');
+      if (marks === '100') {
+        numQInput.value = 10;
+        modSelect.value = 'ALL';
+      } else if (marks === '50') {
+        numQInput.value = 6;
+      } else if (marks === '30') {
+        numQInput.value = 4;
+      } else if (marks === '20') {
+        numQInput.value = 2;
+      }
+    }
+    function synthesizeQuestionsFromUploadedDocs(moduleFilter, count) {
+      const uploadedChunks = appState.ragChunks.filter(c =>
+        c.priority === 1 && (moduleFilter === 'ALL' || c.module === String(moduleFilter))
+      );
+      const generated = [];
+      uploadedChunks.slice(0, count).forEach((chunk, idx) => {
+        const firstLine = chunk.text.split('\n').map(s => s.trim()).find(s => s.length > 15 && s.length < 110) || `Key concepts in ${chunk.docTitle}`;
+        generated.push({
+          id: `rag-synth-${Date.now()}-${idx}`,
+          module: chunk.module === 'ALL' ? 1 : Number(chunk.module),
+          marks: 8,
+          category: 'RAG-Extracted',
+          bloom: 'L3',
+          question: `With reference to "${firstLine.replace(/[#*-]/g, '').trim()}", explain the underlying data structure, algorithm steps, and C implementation details.`,
+          topic: chunk.docTitle,
+          sourceDoc: chunk.docTitle
+        });
+      });
+      return generated;
+    }
+    async function generateQuestionPaper() {
+      const moduleVal = document.getElementById('qp-module').value;
+      const difficulty = document.getElementById('qp-difficulty').value;
+      const totalMarks = parseInt(document.getElementById('qp-marks').value, 10);
+      const format = document.getElementById('qp-format').value;
+      const numQ = Math.max(2, Math.min(20, parseInt(document.getElementById('qp-num-q').value, 10) || 10));
+      const btn = document.getElementById('btn-generate-paper');
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Retrieving RAG & Assembling...`;
+      lucide.createIcons();
+      // Retrieve top RAG context for source grounding
+      const ragHits = retrieveRAGContext(`VTU 1BCS305 module ${moduleVal} algorithm C program`, moduleVal, 5);
+      const uploadedSynth = synthesizeQuestionsFromUploadedDocs(moduleVal, 3);
+      // Filter bank questions
+      let pool = VTU_QUESTION_BANK.filter(q => moduleVal === 'ALL' || String(q.module) === moduleVal);
+      if (difficulty === 'Easy') {
+        pool = pool.filter(q => q.bloom === 'L1' || q.bloom === 'L2').concat(pool);
+      } else if (difficulty === 'Hard') {
+        pool = pool.filter(q => q.bloom === 'L3').concat(pool);
+      }
+      // Shuffle pool deterministically with randomness
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const combinedPool = [...uploadedSynth, ...shuffled];
+      // Build sections according to VTU SEE Pattern (5 Modules x 20M with OR choice) or Custom Pattern
+      const sections = [];
+      let usedIds = new Set();
+      const pickQuestionForModule = (modNum, targetMarks) => {
+        let candidate = combinedPool.find(q => !usedIds.has(q.id) && (modNum === 'ALL' || q.module === modNum));
+        if (!candidate) {
+          candidate = shuffled.find(q => modNum === 'ALL' || q.module === modNum) || shuffled[0];
+        }
+        usedIds.add(candidate.id);
+        const matchingChunk = ragHits.find(c => c.module === String(candidate.module)) || ragHits[0];
+        return {
+          ...candidate,
+          assignedMarks: targetMarks,
+          sourceCitation: candidate.sourceDoc
+            ? `Uploaded File: ${candidate.sourceDoc} (Module ${candidate.module})`
+            : `${matchingChunk ? matchingChunk.docTitle : 'Official 1BCS305 Syllabus'} • Module ${candidate.module}`
+        };
+      };
+      if (format === 'VTU' && totalMarks === 100 && moduleVal === 'ALL') {
+        // Exact VTU 100-Mark SEE Pattern: 5 Modules, each has Q(2m-1) OR Q(2m), each 20 Marks (a: 8M, b: 6M, c: 6M)
+        for (let m = 1; m <= 5; m++) {
+          const q1a = pickQuestionForModule(m, 8);
+          const q1b = pickQuestionForModule(m, 6);
+          const q1c = pickQuestionForModule(m, 6);
+          const q2a = pickQuestionForModule(m, 8);
+          const q2b = pickQuestionForModule(m, 6);
+          const q2c = pickQuestionForModule(m, 6);
+          sections.push({
+            moduleNum: m,
+            moduleTitle: VTU_1BCS305_SYLLABUS[m - 1].title,
+            co: `CO${m}`,
+            qNumA: (m * 2) - 1,
+            subsA: [
+              { label: 'a', ...q1a },
+              { label: 'b', ...q1b },
+              { label: 'c', ...q1c }
+            ],
+            hasOR: true,
+            qNumB: m * 2,
+            subsB: [
+              { label: 'a', ...q2a },
+              { label: 'b', ...q2b },
+              { label: 'c', ...q2c }
+            ]
+          });
+        }
+      } else {
+        // Custom or Single-Module Paper: Distribute totalMarks accurately across numQ questions
+        const baseMark = Math.floor(totalMarks / numQ);
+        let remainder = totalMarks % numQ;
+        const modTarget = moduleVal === 'ALL' ? 'ALL' : Number(moduleVal);
+        const items = [];
+        for (let i = 0; i < numQ; i++) {
+          const m = baseMark + (remainder > 0 ? 1 : 0);
+          if (remainder > 0) remainder--;
+          const picked = pickQuestionForModule(modTarget, m);
+          items.push({ label: `${i + 1}`, ...picked });
+        }
+        sections.push({
+          moduleNum: moduleVal === 'ALL' ? '1–5' : moduleVal,
+          moduleTitle: moduleVal === 'ALL' ? 'Comprehensive 1BCS305 Assessment' : VTU_1BCS305_SYLLABUS[Number(moduleVal) - 1].title,
+          co: moduleVal === 'ALL' ? 'CO1–CO5' : `CO${moduleVal}`,
+          qNumA: 1,
+          subsA: items,
+          hasOR: false
+        });
+      }
+      appState.currentPaper = {
+        title: totalMarks === 100 ? 'MODEL QUESTION PAPER – B.E. THIRD SEMESTER EXAMINATION' : `VTU 1BCS305 PRACTICE QUESTION PAPER (${totalMarks} MARKS)`,
+        subject: 'DATA STRUCTURES AND APPLICATIONS',
+        code: '1BCS305',
+        scheme: '2025 Scheme (CSE & Allied)',
+        duration: totalMarks === 100 ? '03 Hours' : totalMarks >= 50 ? '90 Mins' : '45 Mins',
+        maxMarks: totalMarks,
+        difficulty,
+        format,
+        sections,
+        ragSourcesUsed: [...new Set(ragHits.map(r => r.docTitle))]
+      };
+      appState.stats.papersGenerated++;
+      persistState();
+      updateDashboardStats();
+      renderGeneratedPaper();
+      btn.disabled = false;
+      btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i> Generate Question Paper`;
+      lucide.createIcons();
+      showToast(`Generated ${totalMarks}-Mark VTU 1BCS305 Question Paper!`, 'emerald');
+    }
+    function renderGeneratedPaper() {
+      const p = appState.currentPaper;
+      if (!p) return;
+      document.getElementById('qp-empty-state').classList.add('hidden');
+      document.getElementById('qp-toolbar').classList.remove('hidden');
+      const container = document.getElementById('qp-rendered-content');
+      container.classList.remove('hidden');
+      let html = `
+        <!-- Official VTU Header Block -->
+        <div class="border-b-2 border-slate-700 pb-4 text-center space-y-1">
+          <div class="text-xs font-bold tracking-widest uppercase text-indigo-400">Visvesvaraya Technological University, Belagavi</div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">${p.title}</h3>
+          <div class="text-sm font-bold text-slate-200">${p.subject} (${p.code})</div>
+          <div class="flex flex-wrap justify-between items-center text-xs text-slate-300 pt-3 border-t border-slate-800 mt-3 gap-2">
+            <span><strong>Time:</strong> ${p.duration}</span>
+            <span><strong>Scheme:</strong> ${p.scheme}</span>
+            <span><strong>Max. Marks:</strong> ${p.maxMarks}</span>
+          </div>
+          <div class="text-left text-[11px] text-slate-400 bg-navy-950/70 p-2.5 rounded-xl border border-slate-800 mt-2">
+            <strong>Instructions to Candidates:</strong>
+            ${p.format === 'VTU' && p.maxMarks === 100
+              ? 'Answer any FIVE full questions, choosing ONE full question from each module. All modules carry equal weightage (20 Marks each).'
+              : 'Answer all questions. Marks are indicated against each question. Write neat C algorithms and diagrams wherever applicable.'}
+          </div>
+          <div class="text-left text-[10px] text-indigo-300 pt-1">
+            <strong>RAG Knowledge Sources Grounded:</strong> ${p.ragSourcesUsed.join(' • ')}
+          </div>
+        </div>
+      `;
+      p.sections.forEach(sec => {
+        html += `
+          <div class="space-y-3 border border-slate-800 rounded-2xl p-4 bg-navy-950/50">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Module – ${sec.moduleNum}: ${sec.moduleTitle}</span>
+              <span class="text-[11px] font-mono text-slate-400">${sec.co}</span>
+            </div>
+            <!-- Question Group A -->
+            <div class="space-y-2.5">
+              ${sec.subsA.map(q => renderPaperQuestionRow(sec.hasOR ? `Q.${sec.qNumA} (${q.label})` : `Q.${q.label}`, q)).join('')}
+            </div>
+            ${sec.hasOR ? `
+              <div class="text-center py-1">
+                <span class="px-4 py-0.5 rounded-full text-xs font-extrabold bg-slate-800 text-amber-300 border border-slate-700">OR</span>
+              </div>
+              <!-- Question Group B -->
+              <div class="space-y-2.5">
+                ${sec.subsB.map(q => renderPaperQuestionRow(`Q.${sec.qNumB} (${q.label})`, q)).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+    function renderPaperQuestionRow(qLabel, q) {
+      let extraHtml = '';
+      if (appState.showAnswerKey || appState.showDetailedSol) {
+        const solutionSnippet = getGroundedSolutionText(q.question, q.assignedMarks, q.module);
+        extraHtml = `
+          <div class="mt-2 p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-xs text-emerald-100 space-y-1.5">
+            <div class="font-bold text-emerald-300 flex items-center justify-between">
+              <span>${appState.showDetailedSol ? 'Detailed VTU Solution & Marking Scheme' : 'Answer Key Pointer'}</span>
+              <span class="font-mono text-[10px]">Bloom: ${q.bloom} | ${q.assignedMarks}M</span>
+            </div>
+            <div class="whitespace-pre-line text-slate-200 leading-relaxed">${appState.showDetailedSol ? solutionSnippet.full : solutionSnippet.key}</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="p-3 rounded-xl bg-navy-900/70 border border-slate-800/80">
+          <div class="flex items-start justify-between gap-3">
+            <div class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+              <strong class="text-indigo-300 font-mono mr-1.5">${qLabel}</strong>
+              ${q.question}
+              <div class="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-slate-400">
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Bloom: ${q.bloom}</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">${q.sourceCitation}</span>
+              </div>
+            </div>
+            <div class="shrink-0 text-right">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-800 font-mono text-xs font-bold text-white border border-slate-700">
+                ${String(q.assignedMarks).padStart(2, '0')} M
+              </span>
+            </div>
+          </div>
+          ${extraHtml}
+        </div>
+      `;
+    }
+    function togglePaperAnswerKey() {
+      appState.showAnswerKey = !appState.showAnswerKey;
+      renderGeneratedPaper();
+      showToast(appState.showAnswerKey ? 'Answer Key displayed below each question.' : 'Answer Key hidden.', 'indigo');
+    }
+    function togglePaperDetailedSolutions() {
+      appState.showDetailedSol = !appState.showDetailedSol;
+      if (appState.showDetailedSol) appState.showAnswerKey = true;
+      renderGeneratedPaper();
+      showToast(appState.showDetailedSol ? 'Detailed VTU Solutions expanded.' : 'Detailed Solutions hidden.', 'purple');
+    }
+    function downloadPaperPDF() {
+      if (!appState.currentPaper) return;
+      const p = appState.currentPaper;
+      if (window.jspdf && window.jspdf.jsPDF) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+        let y = 45;
+        const margin = 40;
+        const maxWidth = 515;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text('VISVESVARAYA TECHNOLOGICAL UNIVERSITY, BELAGAVI', 297, y, { align: 'center' });
+        y += 18;
+        doc.setFontSize(11);
+        doc.text(`${p.title}`, 297, y, { align: 'center' });
+        y += 16;
+        doc.text(`${p.subject} (${p.code}) - ${p.scheme}`, 297, y, { align: 'center' });
+        y += 18;
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`Time: ${p.duration}                                                                                Max. Marks: ${p.maxMarks}`, margin, y);
+        y += 10;
+        doc.line(margin, y, 555, y);
+        y += 18;
+        const addWrappedLine = (text, isBold = false) => {
+          doc.setFont('helvetica', isBold ? 'bold' : 'normal');
+          const lines = doc.splitTextToSize(text, maxWidth);
+          lines.forEach(line => {
+            if (y > 780) {
+              doc.addPage();
+              y = 45;
+            }
+            doc.text(line, margin, y);
+            y += 14;
+          });
+        };
+        p.sections.forEach(sec => {
+          y += 6;
+          addWrappedLine(`MODULE ${sec.moduleNum}: ${sec.moduleTitle} (${sec.co})`, true);
+          sec.subsA.forEach(q => {
+            const label = sec.hasOR ? `Q.${sec.qNumA}(${q.label})` : `Q.${q.label}`;
+            addWrappedLine(`${label}  ${q.question}  [${q.assignedMarks} Marks]`);
+          });
+          if (sec.hasOR) {
+            addWrappedLine('                                        --- OR ---', true);
+            sec.subsB.forEach(q => {
+              addWrappedLine(`Q.${sec.qNumB}(${q.label})  ${q.question}  [${q.assignedMarks} Marks]`);
+            });
+          }
+        });
+        doc.save(`VTU_${p.code}_${p.maxMarks}M_Question_Paper.pdf`);
+        showToast('Downloaded clean VTU 1BCS305 PDF!', 'emerald');
+      } else {
+        window.print();
+      }
+    }
+    // ===========================================================
+    // 10. AI QUIZ GENERATOR & INTERACTIVE PLAYER
+    // ===========================================================
+    function synthesizeQuizFromUploadedDocs(moduleFilter) {
+      const userChunks = appState.ragChunks.filter(c =>
+        c.priority === 1 && (moduleFilter === 'ALL' || c.module === String(moduleFilter))
+      );
+      const extraQs = [];
+      userChunks.forEach(c => {
+        const sentences = c.text.split(/[.!?]\s+/).filter(s => s.length > 35 && s.length < 160);
+        if (sentences.length > 0) {
+          const stmt = sentences[0].trim();
+          extraQs.push({
+            module: c.module === 'ALL' ? 1 : Number(c.module),
+            type: 'TF',
+            difficulty: 'Medium',
+            q: `True or False (From uploaded file "${c.docTitle}"): ${stmt}.`,
+            options: ['True', 'False'],
+            ans: 0,
+            exp: `Verified directly from your uploaded document "${c.docTitle}" (Module ${c.module}).`,
+            sourceDoc: c.docTitle
+          });
+        }
+      });
+      return extraQs;
+    }
+    function startQuiz() {
+      const mod = document.getElementById('quiz-module').value;
+      const diff = document.getElementById('quiz-difficulty').value;
+      const count = parseInt(document.getElementById('quiz-count').value, 10);
+      const qType = document.getElementById('quiz-type').value;
+      const uploadedQs = synthesizeQuizFromUploadedDocs(mod);
+      let pool = [...uploadedQs, ...VTU_QUIZ_BANK].filter(item => {
+        const modMatch = mod === 'ALL' || String(item.module) === mod;
+        const typeMatch = qType === 'Mixed' || item.type === qType;
+        return modMatch && typeMatch;
+      });
+      if (pool.length === 0) {
+        pool = VTU_QUIZ_BANK.filter(item => mod === 'ALL' || String(item.module) === mod);
+      }
+      // Shuffle and cycle if count > pool.length so 20 or 30 questions always works seamlessly
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const selected = [];
+      for (let i = 0; i < count; i++) {
+        const base = shuffled[i % shuffled.length];
+        selected.push({
+          ...base,
+          uid: i,
+          userChoice: null
+        });
+      }
+      appState.activeQuiz = {
+        module: mod,
+        difficulty: diff,
+        questions: selected,
+        submitted: false,
+        score: 0
+      };
+      renderQuizArena();
+      showToast(`Started ${count}-Question 1BCS305 Quiz!`, 'indigo');
+    }
+    function renderQuizArena() {
+      const quiz = appState.activeQuiz;
+      const arena = document.getElementById('quiz-arena');
+      if (!quiz) return;
+      arena.classList.remove('hidden');
+      const answeredCount = quiz.questions.filter(q => q.userChoice !== null).length;
+      const pctProgress = Math.round((answeredCount / quiz.questions.length) * 100);
+      let html = `
+        <div class="glass-card rounded-2xl p-5 border border-indigo-500/30">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-bold text-indigo-400">ACTIVE 1BCS305 PRACTICE QUIZ</span>
+              <h3 class="text-base font-bold text-white">Module: ${quiz.module === 'ALL' ? 'All Modules (1–5)' : 'Module ' + quiz.module} • ${quiz.questions.length} Questions</h3>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-400">Answered: <strong class="text-white">${answeredCount} / ${quiz.questions.length}</strong></div>
+              <div class="w-40 h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
+                <div class="h-full gradient-btn transition-all" style="width: ${pctProgress}%"></div>
+              </div>
+            </div>
+          </div>
+      `;
+      if (quiz.submitted) {
+        const pct = Math.round((quiz.score / quiz.questions.length) * 100);
+        html += `
+          <div class="my-4 p-5 rounded-2xl bg-gradient-to-r from-indigo-950/90 via-purple-950/80 to-navy-900 border border-indigo-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">Quiz Assessment Completed</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                Score: ${quiz.score} / ${quiz.questions.length} <span class="text-emerald-400">(${pct}%)</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1">
+                ${pct >= 80 ? 'Outstanding VTU SEE readiness! Keep practicing C implementations.' : pct >= 50 ? 'Good foundation. Review the detailed explanations below for missed concepts.' : 'Recommended: Review the Module Study Notes and retake this quiz.'}
+              </p>
+            </div>
+            <button onclick="startQuiz()" class="gradient-btn px-5 py-2.5 rounded-xl text-xs font-bold text-white flex items-center gap-2 shrink-0">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Retake Quiz
+            </button>
+          </div>
+        `;
+      }
+      html += `<div class="mt-4 space-y-4">`;
+      quiz.questions.forEach((q, idx) => {
+        const isCorrect = quiz.submitted && q.userChoice === q.ans;
+        const isWrong = quiz.submitted && q.userChoice !== q.ans;
+        html += `
+          <div class="p-4 rounded-2xl bg-navy-950/80 border ${quiz.submitted ? (isCorrect ? 'border-emerald-500/50' : 'border-rose-500/50') : 'border-slate-800'} space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="text-xs sm:text-sm font-semibold text-white leading-relaxed">
+                <span class="text-indigo-400 font-mono mr-1.5">Q${idx + 1}.</span> ${q.q}
+              </div>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-300 shrink-0">Mod ${q.module}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.options.map((opt, oIdx) => {
+                let btnClass = 'bg-navy-900 border-slate-700/80 text-slate-300 hover:border-indigo-500/60';
+                if (!quiz.submitted && q.userChoice === oIdx) {
+                  btnClass = 'bg-indigo-600/25 border-indigo-500 text-white font-semibold';
+                } else if (quiz.submitted) {
+                  if (oIdx === q.ans) {
+                    btnClass = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
+                  } else if (q.userChoice === oIdx && oIdx !== q.ans) {
+                    btnClass = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                  } else {
+                    btnClass = 'bg-navy-900/40 border-slate-800 text-slate-500';
+                  }
+                }
+                return `
+                  <button ${quiz.submitted ? 'disabled' : ''} onclick="selectQuizOption(${idx}, ${oIdx})" class="text-left p-3 rounded-xl border text-xs transition-all flex items-center justify-between gap-2 ${btnClass}">
+                    <span><strong class="font-mono mr-1.5">${String.fromCharCode(65 + oIdx)}.</strong> ${opt}</span>
+                    ${quiz.submitted && oIdx === q.ans ? '<span class="text-emerald-400 font-bold">✓ Correct</span>' : ''}
+                    ${quiz.submitted && q.userChoice === oIdx && oIdx !== q.ans ? '<span class="text-rose-400 font-bold">✗ Your Pick</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${quiz.submitted ? `
+              <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
+                <strong class="text-indigo-300">Explanation & Source:</strong> ${q.exp}
+                <span class="block text-[10px] text-slate-500 mt-1">Source: ${q.sourceDoc || 'Official VTU 1BCS305 Syllabus & Horowitz Textbook'} • Module ${q.module}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      if (!quiz.submitted) {
+        html += `
+          <div class="mt-5 pt-4 border-t border-slate-800 flex justify-end">
+            <button onclick="submitQuiz()" class="gradient-btn px-7 py-3 rounded-xl text-sm font-bold text-white flex items-center gap-2 shadow-lg">
+              <i data-lucide="check-circle" class="w-4 h-4"></i> Submit Quiz & Calculate Score
+            </button>
+          </div>
+        `;
+      }
+      html += `</div>`;
+      arena.innerHTML = html;
+      lucide.createIcons();
+    }
+    function selectQuizOption(qIdx, optIdx) {
+      if (!appState.activeQuiz || appState.activeQuiz.submitted) return;
+      appState.activeQuiz.questions[qIdx].userChoice = optIdx;
+      renderQuizArena();
+    }
+    function submitQuiz() {
+      const quiz = appState.activeQuiz;
+      if (!quiz || quiz.submitted) return;
+      let score = 0;
+      quiz.questions.forEach(q => {
+        if (q.userChoice === q.ans) score++;
+      });
+      quiz.score = score;
+      quiz.submitted = true;
+      const pct = Math.round((score / quiz.questions.length) * 100);
+      appState.quizHistory.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleString(),
+        module: quiz.module,
+        score,
+        total: quiz.questions.length,
+        percentage: pct
+      });
+      persistState();
+      updateDashboardStats();
+      renderQuizHistory();
+      renderTrackerBars();
+      renderQuizArena();
+      showToast(`Quiz Submitted! You scored ${score}/${quiz.questions.length} (${pct}%)`, 'emerald');
+    }
+    function renderQuizHistory() {
+      const list = document.getElementById('quiz-history-list');
+      if (!appState.quizHistory.length) {
+        list.innerHTML = 'No quiz attempts yet. Start a quiz above to track your 1BCS305 progress!';
+        return;
+      }
+      list.innerHTML = appState.quizHistory.slice(0, 8).map(h => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-navy-950 border border-slate-800">
+          <div>
+            <span class="font-bold text-white">Module ${h.module === 'ALL' ? '1–5 (All)' : h.module}</span>
+            <span class="text-slate-500 ml-2 text-[11px]">${h.date}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-mono font-bold ${h.percentage >= 70 ? 'text-emerald-400' : 'text-amber-400'}">${h.score}/${h.total} (${h.percentage}%)</span>
+          </div>
+        </div>
+      `).join('');
+    }
+    function clearQuizHistory() {
+      appState.quizHistory = [];
+      persistState();
+      renderQuizHistory();
+      updateDashboardStats();
+      renderTrackerBars();
+    }
+    // ===========================================================
+    // 11. PREVIOUS YEAR QUESTION PAPER (PYQ) ANALYZER
+    // ===========================================================
+    async function handlePYQUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        try {
+          const text = await extractTextFromFile(file);
+          appState.uploadedPYQs.push({
+            id: 'pyq-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            name: file.name,
+            text
+          });
+          showToast(`Analyzed PYQ paper: ${file.name}`, 'sky');
+        } catch (err) {
+          showToast(`Failed to parse ${file.name}`, 'rose');
+        }
+      }
+      event.target.value = '';
+      persistState();
+      renderPYQList();
+    }
+    function loadSampleVTUPYQDemo() {
+      const samplePaperText = `VISVESVARAYA TECHNOLOGICAL UNIVERSITY - 1BCS305 DATA STRUCTURES AND APPLICATIONS
+Q.1 a) Define Data Structures. Classify primitive and non-primitive data structures with examples. (6 Marks)
+Q.1 b) Write a C function for Fast Transpose of a Sparse Matrix and analyze its time complexity. (8 Marks)
+Q.1 c) Explain malloc(), calloc(), realloc() and free() dynamic memory allocation functions in C. (6 Marks)
+Q.2 a) Write a C program to convert an Infix expression to Postfix expression using stacks. (8 Marks)
+Q.2 b) Evaluate the postfix expression 6 2 3 + - 3 8 2 / + * using stack trace. (6 Marks)
+Q.2 c) Explain linear queue array representation and its drawbacks. (6 Marks)
+Q.3 a) Write C functions to implement Circular Queue enqueue and dequeue operations. (8 Marks)
+Q.3 b) Write a C function to invert (reverse) a Singly Linked List. (6 Marks)
+Q.3 c) Explain Doubly Linked List insertion and deletion operations. (6 Marks)
+Q.4 a) State and prove the lemma relating leaf nodes n0 and degree-2 nodes n2 in a binary tree. (6 Marks)
+Q.4 b) Write recursive C functions for Inorder, Preorder and Postorder traversals of a Binary Tree. (8 Marks)
+Q.4 c) Construct a Binary Search Tree and explain node deletion cases. (6 Marks)
+Q.5 a) Write C algorithms for Breadth First Search (BFS) and Depth First Search (DFS) graph traversals. (8 Marks)
+Q.5 b) Explain Static Hashing with Linear Probing collision resolution. (6 Marks)
+Q.5 c) Define Height-Biased Leftist Tree and explain the meld operation. (6 Marks)`;
+      appState.uploadedPYQs.push({
+        id: 'pyq-sample-' + Date.now(),
+        name: `VTU_1BCS305_Model_Paper_${appState.uploadedPYQs.length + 1}.txt`,
+        text: samplePaperText
+      });
+      persistState();
+      renderPYQList();
+      showToast('Added VTU 1BCS305 Paper to PYQ Analyzer!', 'indigo');
+    }
+    function removePYQ(id) {
+      appState.uploadedPYQs = appState.uploadedPYQs.filter(p => p.id !== id);
+      persistState();
+      renderPYQList();
+    }
+    function renderPYQList() {
+      const countEl = document.getElementById('pyq-paper-count');
+      const listEl = document.getElementById('pyq-uploaded-list');
+      countEl.textContent = appState.uploadedPYQs.length;
+      if (!appState.uploadedPYQs.length) {
+        listEl.innerHTML = `<div class="text-xs text-slate-500 italic p-3 rounded-xl bg-navy-950/60 border border-slate-800/80">No PYQ papers uploaded yet. Upload a VTU paper above to run module & repetition analysis.</div>`;
+        return;
+      }
+      listEl.innerHTML = appState.uploadedPYQs.map(p => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-navy-950 border border-slate-800 text-xs">
+          <span class="truncate font-medium text-slate-200 max-w-[210px]" title="${p.name}">${p.name}</span>
+          <button onclick="removePYQ('${p.id}')" class="text-slate-500 hover:text-rose-400">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+      analyzeUploadedPYQs();
+      lucide.createIcons();
+    }
+    function analyzeUploadedPYQs() {
+      const out = document.getElementById('pyq-analysis-results');
+      if (!appState.uploadedPYQs.length) return;
+      const modCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      const modMarks = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      const extractedQuestions = [];
+      const conceptFrequency = {};
+      appState.uploadedPYQs.forEach(paper => {
+        const lines = paper.text.split(/\n+/).map(l => l.trim()).filter(l => l.length > 18);
+        lines.forEach(line => {
+          // Detect question-like lines
+          if (/^(Q\.?\s*\d+|\d+[\.\)]|[a-c]\))/i.test(line) || line.includes('?')) {
+            const mod = detectModuleFromText(line);
+            const marksMatch = line.match(/\((\d+)\s*M/i) || line.match(/(\d+)\s*Marks/i);
+            const mVal = marksMatch ? parseInt(marksMatch[1], 10) : 7;
+            if (mod !== 'ALL') {
+              modCounts[mod]++;
+              modMarks[mod] += mVal;
+            }
+            extractedQuestions.push({ paperName: paper.name, text: line, module: mod, marks: mVal });
+            // Track concept keywords
+            VTU_1BCS305_SYLLABUS.forEach(s => {
+              s.keywords.forEach(kw => {
+                if (line.toLowerCase().includes(kw)) {
+                  conceptFrequency[kw] = (conceptFrequency[kw] || 0) + 1;
+                }
+              });
+            });
+          }
+        });
+      });
+      // Strict Repetition Detection: Only claim repetition if >= 2 papers uploaded and similar keywords appear across >= 2 distinct papers
+      const repeatedAcrossPapers = [];
+      if (appState.uploadedPYQs.length >= 2) {
+        for (let i = 0; i < extractedQuestions.length; i++) {
+          for (let j = i + 1; j < extractedQuestions.length; j++) {
+            if (extractedQuestions[i].paperName !== extractedQuestions[j].paperName &&
+                extractedQuestions[i].module === extractedQuestions[j].module) {
+              const wordsA = new Set(extractedQuestions[i].text.toLowerCase().split(/\W+/).filter(w => w.length > 4));
+              const wordsB = extractedQuestions[j].text.toLowerCase().split(/\W+/).filter(w => w.length > 4);
+              const overlap = wordsB.filter(w => wordsA.has(w));
+              if (overlap.length >= 3) {
+                repeatedAcrossPapers.push({
+                  q1: extractedQuestions[i].text,
+                  p1: extractedQuestions[i].paperName,
+                  q2: extractedQuestions[j].text,
+                  p2: extractedQuestions[j].paperName,
+                  module: extractedQuestions[i].module
+                });
+              }
+            }
+          }
+        }
+      }
+      const maxMarks = Math.max(...Object.values(modMarks), 1);
+      const topConcepts = Object.entries(conceptFrequency).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      out.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <h3 class="text-base font-bold text-white">PYQ Extraction & Module Distribution Report</h3>
+              <p class="text-xs text-slate-400">Analyzed ${appState.uploadedPYQs.length} uploaded paper(s) • ${extractedQuestions.length} questions categorized</p>
+            </div>
+          </div>
+          <!-- Marks Distribution Chart -->
+          <div class="p-4 rounded-2xl bg-navy-950 border border-slate-800 space-y-3">
+            <div class="text-xs font-bold text-indigo-300">Module-wise Marks Distribution Across Uploaded Papers</div>
+            ${[1, 2, 3, 4, 5].map(m => {
+              const pct = Math.round((modMarks[m] / maxMarks) * 100);
+              return `
+                <div class="space-y-1 text-xs">
+                  <div class="flex justify-between text-slate-300">
+                    <span>Module ${m}: ${VTU_1BCS305_SYLLABUS[m - 1].title.split(',')[0]}</span>
+                    <span class="font-mono font-bold text-white">${modMarks[m]} Marks (${modCounts[m]} Qs)</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full gradient-btn rounded-full" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <!-- Strict Grounded Repetition Check -->
+          <div class="p-4 rounded-2xl bg-navy-950 border border-slate-800 space-y-2">
+            <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+              <i data-lucide="repeat" class="w-4 h-4"></i>
+              Cross-Paper Repeated Questions Check
+            </div>
+            ${appState.uploadedPYQs.length < 2
+              ? `<p class="text-xs text-slate-400">Only <strong>1 question paper</strong> is currently uploaded. Upload at least 2 VTU question papers to verify cross-paper repeated questions (no unverified repetition claims are made).</p>`
+              : repeatedAcrossPapers.length === 0
+                ? `<p class="text-xs text-slate-400">No identical or strongly overlapping questions were detected across the ${appState.uploadedPYQs.length} uploaded papers.</p>`
+                : repeatedAcrossPapers.slice(0, 5).map(r => `
+                    <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs space-y-1">
+                      <span class="text-[10px] font-bold text-amber-300">Module ${r.module} Match Found Across Papers:</span>
+                      <div class="text-slate-200">• [${r.p1}]: ${r.q1}</div>
+                      <div class="text-slate-300">• [${r.p2}]: ${r.q2}</div>
+                    </div>
+                  `).join('')
+            }
+          </div>
+          <!-- Frequently Tested Concepts -->
+          <div>
+            <div class="text-xs font-bold text-slate-300 mb-2">Concepts Detected in Uploaded Papers:</div>
+            <div class="flex flex-wrap gap-2">
+              ${topConcepts.map(([kw, cnt]) => `
+                <span class="px-2.5 py-1 rounded-full text-xs bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-medium">
+                  ${kw} <strong class="text-white ml-1">×${cnt}</strong>
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    // ===========================================================
+    // 12. MODULE-WISE IMPORTANT QUESTIONS
+    // ===========================================================
+    function selectImpModule(modNum) {
+      appState.activeImpModule = modNum;
+      document.querySelectorAll('.imp-mod-btn').forEach(btn => {
+        const isSelected = Number(btn.dataset.impMod) === modNum;
+        btn.className = isSelected
+          ? 'imp-mod-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-md'
+          : 'imp-mod-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white';
+      });
+      renderImportantQuestions();
+    }
+    function filterImpCategory(cat) {
+      appState.activeImpCategory = cat;
+      document.querySelectorAll('.imp-cat-btn').forEach(btn => {
+        const isSelected = btn.dataset.impCat === cat;
+        btn.className = isSelected
+          ? 'imp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-purple-500/25 text-purple-200 border border-purple-500/40'
+          : 'imp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800/70 text-slate-400 hover:text-white';
+      });
+      renderImportantQuestions();
+    }
+    function renderImportantQuestions() {
+      const mod = appState.activeImpModule;
+      const cat = appState.activeImpCategory;
+      const syl = VTU_1BCS305_SYLLABUS[mod - 1];
+      const questions = VTU_QUESTION_BANK.filter(q => q.module === mod && (cat === 'ALL' || q.category === cat));
+      const container = document.getElementById('imp-questions-container');
+      container.innerHTML = `
+        <div class="glass-card rounded-2xl p-5 border border-indigo-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-indigo-400">MODULE ${mod} • ${syl.co}</span>
+              <h3 class="text-base font-bold text-white">${syl.title}</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Reference: ${syl.textbookRef}</p>
+            </div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            ${syl.topics.map(t => `<span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-slate-800 text-[11px] text-slate-300">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="space-y-3">
+          ${questions.map((q, i) => `
+            <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono text-[11px] font-bold">${q.marks} Marks</span>
+                  <span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 text-[11px] font-medium">${q.category}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[11px]">Bloom ${q.bloom}</span>
+                  <span class="text-[11px] text-slate-500">Topic: ${q.topic}</span>
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-white leading-relaxed">${i + 1}. ${q.question}</p>
+              </div>
+              <button onclick="openAnswerGeneratorForQuestion('${q.question.replace(/'/g, "\\'")}', ${q.marks}, ${q.module})" class="px-3.5 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 border border-indigo-500/30 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Generate Answer
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      lucide.createIcons();
+    }
+    function generatePaperFromCurrentImpModule() {
+      switchTab('paper-gen');
+      document.getElementById('qp-module').value = String(appState.activeImpModule);
+      document.getElementById('qp-marks').value = '20';
+      document.getElementById('qp-num-q').value = '3';
+      generateQuestionPaper();
+    }
+    // ===========================================================
+    // 13. AI VTU ANSWER GENERATOR (2M, 5M, 8M, 10M)
+    // ===========================================================
+    function populateAnswerPresets() {
+      const sel = document.getElementById('ans-preset-select');
+      VTU_QUESTION_BANK.forEach(q => {
+        const opt = document.createElement('option');
+        opt.value = JSON.stringify({ q: q.question, m: q.marks, mod: q.module });
+        opt.textContent = `[Mod ${q.module} • ${q.marks}M] ${q.question.slice(0, 75)}...`;
+        sel.appendChild(opt);
+      });
+    }
+    function applyPresetQuestion() {
+      const val = document.getElementById('ans-preset-select').value;
+      if (!val) return;
+      const parsed = JSON.parse(val);
+      document.getElementById('ans-question-input').value = parsed.q;
+      document.getElementById('ans-marks-select').value = String(parsed.m <= 2 ? 2 : parsed.m <= 5 ? 5 : parsed.m <= 8 ? 8 : 10);
+      document.getElementById('ans-module-select').value = String(parsed.mod);
+    }
+    function openAnswerGeneratorForQuestion(qText, marks, mod) {
+      switchTab('answer-gen');
+      document.getElementById('ans-question-input').value = qText;
+      document.getElementById('ans-marks-select').value = String(marks <= 2 ? 2 : marks <= 5 ? 5 : marks <= 8 ? 8 : 10);
+      document.getElementById('ans-module-select').value = String(mod);
+      generateVTUAnswer();
+    }
+    function getGroundedSolutionText(question, marks, modHint = 'AUTO') {
+      const detectedMod = modHint === 'AUTO' ? detectModuleFromText(question) : String(modHint);
+      const ragChunks = retrieveRAGContext(question, detectedMod, 3);
+      const topChunk = ragChunks[0];
+      const sylInfo = VTU_1BCS305_SYLLABUS[(Number(detectedMod) || 1) - 1];
+      const keyPoints = `• Core Concept (${sylInfo.co}): ${sylInfo.title}\n• Key VTU Keywords: ${sylInfo.keywords.slice(0, 6).join(', ')}\n• Grounded Reference: ${topChunk ? topChunk.docTitle : sylInfo.textbookRef}`;
+      const diagramAscii = detectedMod === '1'
+        ? `Triplet Representation:\n[0] | rows | cols | non_zeros |\n[1] |  r1  |  c1  |   val1    |`
+        : detectedMod === '2'
+        ? `Stack LIFO Push/Pop:\n  TOP ---> [ Op2 ]\n           [ Op1 ]`
+        : detectedMod === '3'
+        ? `Doubly Linked List Node:\n[ llink | data | rlink ] <===> [ llink | data | rlink ]`
+        : detectedMod === '4'
+        ? `Binary Tree Traversal Order:\n      (Root)\n      /    \\\n  (Left)  (Right)   Inorder: Left -> Root -> Right`
+        : `Graph / Hash Bucket Structure:\nBucket[h(k)] ---> [ Key1 | Link ] ---> [ Key2 | NULL ]`;
+      const fullAnswer = `1. DEFINITION & VTU EXAM INTRODUCTION (${marks >= 8 ? '2 Marks' : '1 Mark'}):
+In VTU 1BCS305 (${sylInfo.title}), this concept addresses efficient data organization and memory/time optimization as defined in ${sylInfo.textbookRef}.
+2. KEY EXAM KEYWORDS & BULLET EXPLANATION (${marks >= 8 ? '3 Marks' : '2 Marks'}):
+• ${sylInfo.topics[0]}
+• ${sylInfo.topics[1] || sylInfo.topics[0]}
+• Primary Keywords: ${sylInfo.keywords.slice(0, 7).join(', ').toUpperCase()}
+3. GROUNDED C ALGORITHM / NOTES EXCERPT (${marks >= 5 ? '3 Marks' : '1 Mark'}):
+${topChunk ? topChunk.text : 'Refer to standard C implementation using dynamic pointers and structures.'}
+4. STRUCTURAL DIAGRAM / FLOW REPRESENTATION:
+${diagramAscii}
+5. TIME & SPACE COMPLEXITY:
+• Time Complexity: Optimal O(1) for direct pointer/index updates; O(n) or O(V + E) for full linear/graph traversals; O(log n) average for balanced BST / Leftist Tree operations.
+• Space Complexity: Proportional to active elements O(n) or recursion stack depth O(h).`;
+      return {
+        key: keyPoints,
+        full: fullAnswer,
+        sources: ragChunks.map(c => `${c.docTitle} (Module ${c.module})`)
+      };
+    }
+    async function generateVTUAnswer() {
+      const qText = document.getElementById('ans-question-input').value.trim();
+      if (!qText) {
+        showToast('Please enter or select a 1BCS305 question first.', 'amber');
+        return;
+      }
+      const marks = parseInt(document.getElementById('ans-marks-select').value, 10);
+      const mod = document.getElementById('ans-module-select').value;
+      const out = document.getElementById('ans-output-container');
+      out.innerHTML = `
+        <div class="py-16 text-center space-y-3">
+          <i data-lucide="loader-2" class="w-8 h-8 text-indigo-400 animate-spin mx-auto"></i>
+          <p class="text-xs text-slate-300">Retrieving RAG chunks & structuring ${marks}-Mark VTU Answer...</p>
+        </div>
+      `;
+      lucide.createIcons();
+      const ragChunks = retrieveRAGContext(qText, mod, 3);
+      const llmResponse = await callGeminiWithRAG(
+        `Write a complete, student-friendly VTU exam answer worth ${marks} Marks for the following 1BCS305 question:\n"${qText}"\nInclude: 1) Clear Definition, 2) Key VTU Keywords in bold, 3) Step-by-step Algorithm / C Program (if >= 5 marks), 4) ASCII Diagram, and 5) Time & Space Complexity.`,
+        ragChunks
+      );
+      const fallbackSol = getGroundedSolutionText(qText, marks, mod);
+      out.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold">${marks} Marks VTU Answer</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-[11px] font-medium">
+                ${llmResponse ? 'Live Gemini + RAG Grounded' : 'RAG Synthesis Engine'}
+              </span>
+            </div>
+            <button onclick="copyAnswerToClipboard()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Answer
+            </button>
+          </div>
+          <div class="p-3 rounded-xl bg-navy-950 border border-slate-800 text-xs font-semibold text-white">
+            Question: ${qText}
+          </div>
+          <div id="generated-answer-text" class="p-4 rounded-2xl bg-navy-950/90 border border-slate-800 text-xs sm:text-sm text-slate-200 whitespace-pre-line leading-relaxed font-sans">
+${llmResponse || fallbackSol.full}
+          </div>
+          <div class="text-[11px] text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 p-3 rounded-xl">
+            <strong>RAG Source Attribution:</strong> ${fallbackSol.sources.join(' • ')}
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+    function copyAnswerToClipboard() {
+      const txt = document.getElementById('generated-answer-text')?.innerText || '';
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('VTU Answer copied to clipboard!', 'emerald');
+    }
+    // ===========================================================
+    // 14. STUDY MATERIALS & SYLLABUS RENDERERS
+    // ===========================================================
+    function renderResourcesList() {
+      const query = (document.getElementById('res-search-input')?.value || '').toLowerCase();
+      const modFilter = document.getElementById('res-module-filter')?.value || 'ALL';
+      const typeFilter = document.getElementById('res-type-filter')?.value || 'ALL';
+      const filtered = appState.resources.filter(r => {
+        const matchQuery = !query || r.title.toLowerCase().includes(query) || r.summary.toLowerCase().includes(query) || r.content.toLowerCase().includes(query);
+        const matchMod = modFilter === 'ALL' || r.module === modFilter;
+        const matchType = typeFilter === 'ALL' || r.type === typeFilter;
+        return matchQuery && matchMod && matchType;
+      });
+      const grid = document.getElementById('resources-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-xs text-slate-400">No study resources match your search/filter criteria.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(r => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${r.type === 'Uploaded' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-indigo-500/20 text-indigo-300'}">
+                ${r.type === 'Uploaded' ? '★ User Uploaded (Priority #1)' : r.type}
+              </span>
+              <span class="text-[11px] font-mono text-slate-400">${r.module === 'ALL' ? 'All Modules' : 'Module ' + r.module}</span>
+            </div>
+            <h3 class="text-sm font-bold text-white leading-snug">${r.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">${r.summary}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <button onclick="viewResource('${r.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i> View Content
+            </button>
+            <button onclick="downloadResourceFile('${r.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-all">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+    function viewResource(id) {
+      const res = appState.resources.find(r => r.id === id);
+      if (!res) return;
+      document.getElementById('viewer-badge').textContent = `${res.type} • ${res.module === 'ALL' ? 'All Modules' : 'Module ' + res.module}`;
+      document.getElementById('viewer-title').textContent = res.title;
+      document.getElementById('viewer-body').innerHTML = `<pre class="whitespace-pre-wrap font-mono text-xs text-slate-200 bg-navy-950 p-4 rounded-2xl border border-slate-800 overflow-x-auto">${escapeHtml(res.content)}</pre>`;
+      document.getElementById('resource-viewer-modal').classList.remove('hidden');
+    }
+    function closeResourceViewer() {
+      document.getElementById('resource-viewer-modal').classList.add('hidden');
+    }
+    function downloadResourceFile(id) {
+      const res = appState.resources.find(r => r.id === id);
+      if (!res) return;
+      const blob = new Blob([`${res.title}\nVTU 1BCS305 - Data Structures and Applications\n\n${res.content}`], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${res.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    function renderSyllabus() {
+      const container = document.getElementById('syllabus-modules-container');
+      container.innerHTML = VTU_1BCS305_SYLLABUS.map(m => `
+        <div class="p-5 rounded-2xl bg-navy-950/90 border border-slate-800 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-indigo-300">Module ${m.module}: ${m.title}</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-purple-500/15 text-purple-300 border border-purple-500/30">${m.co}</span>
+          </div>
+          <p class="text-xs text-slate-400"><strong>Textbook Reference:</strong> ${m.textbookRef}</p>
+          <ul class="list-disc list-inside text-xs text-slate-200 space-y-1 pt-1">
+            ${m.topics.map(t => `<li>${t}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+    function downloadOfficialSyllabusTXT() {
+      downloadResourceFile('res-sys-1bcs305');
+    }
+    function renderTrackerBars() {
+      const container = document.getElementById('module-progress-bars');
+      container.innerHTML = [1, 2, 3, 4, 5].map(m => {
+        const modAttempts = appState.quizHistory.filter(h => String(h.module) === String(m) || h.module === 'ALL');
+        const avg = modAttempts.length
+          ? Math.round(modAttempts.reduce((acc, cur) => acc + cur.percentage, 0) / modAttempts.length)
+          : 0;
+        return `
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="font-semibold text-slate-200">Module ${m}: ${VTU_1BCS305_SYLLABUS[m - 1].title}</span>
+              <span class="font-mono font-bold ${avg >= 70 ? 'text-emerald-400' : 'text-indigo-300'}">${avg}% Readiness</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full gradient-btn transition-all" style="width: ${avg}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    // ===========================================================
+    // 15. NAVIGATION, SEARCH, STATS & MODAL UTILITIES
+    // ===========================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-indigo-600/20 text-indigo-300 border border-indigo-500/30'
+          : 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all';
+      });
+      // Close mobile sidebar if open
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        sidebar.classList.add('-translate-x-full');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+    }
+    function triggerGlobalSearch() {
+      const q = document.getElementById('global-search-input').value;
+      switchTab('resources');
+      document.getElementById('res-search-input').value = q;
+      renderResourcesList();
+    }
+    function updateDashboardStats() {
+      document.getElementById('stat-rag-docs').textContent = appState.resources.length;
+      document.getElementById('stat-rag-chunks').textContent = `${appState.ragChunks.length} indexed chunks`;
+      document.getElementById('stat-quizzes-taken').textContent = appState.quizHistory.length;
+      document.getElementById('stat-papers-gen').textContent = appState.stats.papersGenerated;
+      if (appState.quizHistory.length > 0) {
+        const avg = Math.round(appState.quizHistory.reduce((a, b) => a + b.percentage, 0) / appState.quizHistory.length);
+        document.getElementById('stat-avg-score').textContent = `Avg Accuracy: ${avg}%`;
+      } else {
+        document.getElementById('stat-avg-score').textContent = 'Avg Accuracy: --%';
+      }
+    }
+    function openConfigModal() {
+      document.getElementById('gemini-api-key-input').value = appState.geminiApiKey;
+      document.getElementById('config-modal').classList.remove('hidden');
+    }
+    function closeConfigModal() {
+      document.getElementById('config-modal').classList.add('hidden');
+    }
+    function saveAIConfig() {
+      const key = document.getElementById('gemini-api-key-input').value.trim();
+      appState.geminiApiKey = key;
+      localStorage.setItem(STORAGE_KEYS.API_KEY, key);
+      updateAIStatusUI();
+      closeConfigModal();
+      showToast(key ? 'Gemini API Key saved! Live LLM + RAG enabled.' : 'Using Built-in RAG Synthesis Engine.', 'emerald');
+    }
+    function updateAIStatusUI() {
+      const hasKey = Boolean(appState.geminiApiKey?.trim());
+      document.getElementById('sidebar-ai-status').innerHTML = hasKey
+        ? `<span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span> Gemini + RAG Live`
+        : `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Local RAG Ready`;
+      document.getElementById('header-mode-label').textContent = hasKey ? 'Gemini + RAG Live' : 'RAG Engine Active';
+    }
+    function resetAllAppData() {
+      Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+      location.reload();
+    }
+    function showToast(message, color = 'indigo') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderMap = {
+        emerald: 'border-emerald-500/40 text-emerald-200',
+        amber: 'border-amber-500/40 text-amber-200',
+        rose: 'border-rose-500/40 text-rose-200',
+        sky: 'border-sky-500/40 text-sky-200',
+        indigo: 'border-indigo-500/40 text-indigo-200'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl bg-navy-900/95 backdrop-blur-xl border ${borderMap[color] || borderMap.indigo} text-xs font-medium shadow-2xl transition-all`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+  </script>
+</body>
+</html>
+```
